@@ -1,0 +1,34 @@
+filters:
+  and:
+    - file.folder.startsWith("ru/Примеры/")
+formulas:
+  Порядок Ранга: '["F", "E", "D", "C", "B", "A", "S"].reduce(if(value == note["Ранг"], index, acc), 99)'
+  Порядок Тегов: '["навык", "особенность", "недостаток", "Фиксированное", "Импровизированное", "оружие", "снаряжение", "расходуемое"].reduce(if(acc == 99 && file.hasTag(value), index, acc), 99)'
+views:
+  - type: nimora-cards
+    name: Nimora Cards
+    groupBy:
+      property: Тип
+      direction: ASC
+    groupOrder:
+      - черта
+      - способность
+      - предмет
+    order:
+      - file.name
+      - Ранг
+      - Стоимость
+      - Применение
+      - tags
+    sort:
+      - property: formula.Порядок Тегов
+        direction: ASC
+      - property: formula.Порядок Ранга
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    cardSize: 200
+    previewHeight: 230
+    image: file.file
+    tintImages: true
+    nimoraCardsCollapsedGroups: []

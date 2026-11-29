@@ -1,0 +1,182 @@
+.nimora-cards.bases-cards-container {
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--size-4-4);
+}
+
+.nimora-cards .bases-cards-group,
+.nimora-cards.bases-cards-container .bases-group-heading {
+  position: static;
+}
+
+.nimora-cards .bases-cards-group + .bases-cards-group {
+  margin-top: var(--size-4-4);
+}
+
+.nimora-cards-group > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.nimora-cards-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.nimora-cards-group > summary:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+}
+
+.nimora-cards-group-toggle {
+  display: inline-flex;
+  align-self: center;
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.nimora-cards-group[open] > summary .nimora-cards-group-toggle {
+  transform: rotate(90deg);
+}
+
+details.nimora-cards-group:not([open]) > .nimora-cards-grid {
+  display: none;
+}
+
+.nimora-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--nimora-cards-width)), 1fr));
+  gap: var(--size-4-3);
+  align-items: start;
+}
+
+.nimora-cards .bases-cards-item {
+  position: relative;
+  min-width: 0;
+  contain: none;
+  padding: 0;
+  border: var(--bases-cards-border-width) solid var(--background-modifier-border);
+}
+
+.nimora-cards .bases-cards-item,
+.nimora-cards .bases-cards-item:is(:hover, :focus-within) {
+  box-shadow: none;
+  transition: none;
+}
+
+.nimora-cards .bases-cards-item:hover {
+  border-color: var(--background-modifier-border-hover);
+}
+
+.nimora-cards .bases-cards-cover {
+  position: relative;
+  height: var(--nimora-cards-preview-height);
+}
+
+.nimora-cards-preview > * {
+  pointer-events: none;
+}
+
+.nimora-cards-preview.is-text,
+.nimora-cards-preview.is-empty {
+  padding: var(--size-4-3);
+}
+
+.nimora-cards-content {
+  font-family: var(--font-text);
+  font-size: var(--font-text-size);
+  line-height: var(--line-height-normal);
+  overflow-wrap: anywhere;
+}
+
+.nimora-cards-content > :first-child {
+  margin-top: 0;
+}
+
+.nimora-cards-content :is(h1, h2, h3, h4, h5, h6) {
+  font-size: 1em;
+  line-height: var(--line-height-normal);
+}
+
+.nimora-cards-content .copy-code-button {
+  display: none;
+}
+
+/* Theme image zoom must not apply to card covers. */
+.nimora-cards .nimora-cards-image,
+.nimora-cards .nimora-cards-image:is(:hover, :active) {
+  display: block;
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  padding: 0;
+  object-fit: contain !important;
+  transform: none !important;
+  scale: none !important;
+  box-shadow: none !important;
+  transition: none !important;
+  animation: none !important;
+  cursor: inherit !important;
+  pointer-events: none;
+}
+
+.nimora-cards-filter-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.nimora-cards.tint-images .nimora-cards-card:not(.no-tint) .nimora-cards-image {
+  filter: var(--nimora-cards-image-filter);
+}
+
+.nimora-cards-footer {
+  padding: var(--size-4-2) 0;
+}
+
+.nimora-cards .bases-cards-property {
+  position: static;
+}
+
+.nimora-cards .bases-cards-line {
+  padding: 0 var(--size-4-2);
+}
+
+.nimora-cards .bases-cards-property.is-tags {
+  height: auto;
+  overflow: visible;
+}
+
+.nimora-cards .bases-cards-line.nimora-cards-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4-1);
+  height: auto;
+  min-height: var(--bases-cards-line-height);
+  padding-block: var(--size-2-1);
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+}
+
+.nimora-cards-tag {
+  max-width: 100%;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: var(--tag-background, var(--background-modifier-hover));
+  color: var(--tag-color, var(--text-normal));
+  font-size: var(--font-ui-small);
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.nimora-cards-empty,
+.nimora-cards-preview.is-empty {
+  color: var(--text-muted);
+  font-size: var(--font-text-size);
+}
