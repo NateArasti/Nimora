@@ -11,6 +11,7 @@ views:
       property: Type
       direction: ASC
     groupOrder:
+      - character
       - trait
       - ability
       - item

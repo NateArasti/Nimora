@@ -4,121 +4,125 @@ Remember that these are only *examples*. You can use your own approach to realiz
 
 %% Begin Waypoint %%
 - **Abilities**
-	- [[Blink]]
-	- [[Compulsion]]
-	- [[Cover Ally]]
-	- [[Disarm]]
-	- [[Encouragement]]
-	- [[Fire Control]]
-	- [[Flame Burst]]
-	- [[Flesh Shaping]]
-	- [[Healing]]
-	- [[Ice Arrow]]
-	- [[Illusion Creation]]
-	- [[Living Bonds]]
-	- [[Parry]]
-	- [[Psychometry]]
-	- [[Silent Step]]
-	- [[Technomancy]]
-	- [[Telekinesis]]
-	- [[Trip]]
-	- [[Water Control]]
+	- [Blink](./Abilities/Blink.md)
+	- [Compulsion](./Abilities/Compulsion.md)
+	- [Cover Ally](./Abilities/Cover%20Ally.md)
+	- [Disarm](./Abilities/Disarm.md)
+	- [Encouragement](./Abilities/Encouragement.md)
+	- [Fire Control](./Abilities/Fire%20Control.md)
+	- [Flame Burst](./Abilities/Flame%20Burst.md)
+	- [Flesh Shaping](./Abilities/Flesh%20Shaping.md)
+	- [Healing](./Abilities/Healing.md)
+	- [Ice Arrow](./Abilities/Ice%20Arrow.md)
+	- [Illusion Creation](./Abilities/Illusion%20Creation.md)
+	- [Living Bonds](./Abilities/Living%20Bonds.md)
+	- [Parry](./Abilities/Parry.md)
+	- [Psychometry](./Abilities/Psychometry.md)
+	- [Silent Step](./Abilities/Silent%20Step.md)
+	- [Technomancy](./Abilities/Technomancy.md)
+	- [Telekinesis](./Abilities/Telekinesis.md)
+	- [Trip](./Abilities/Trip.md)
+	- [Water Control](./Abilities/Water%20Control.md)
+- **Characters**
+	- [Daren Velt](./Characters/Daren%20Velt.md)
+	- [Mira Tal](./Characters/Mira%20Tal.md)
 - **Items**
-	- [[Acid Vial]]
-	- [[Antidote]]
-	- [[Assault Rifle]]
-	- [[Backpack]]
-	- [[Ballistic Vest]]
-	- [[Bandage Kit]]
-	- [[Bolas]]
-	- [[Brass Knuckles]]
-	- [[Chainmail]]
-	- [[Club]]
-	- [[Compass]]
-	- [[Crossbow]]
-	- [[Dagger]]
-	- [[Double-Barreled Shotgun]]
-	- [[Explosive Rapier]]
-	- [[Flail]]
-	- [[Flashbang Grenade]]
-	- [[Flashlight]]
-	- [[Fragmentation Grenade]]
-	- [[Gas Mask]]
-	- [[Grappling Hook]]
-	- [[Greataxe]]
-	- [[Greater Healing Potion]]
-	- [[Greatsword]]
-	- [[Halberd]]
-	- [[Handaxe]]
-	- [[Heavy Crossbow]]
-	- [[Incendiary Bottle]]
-	- [[Katana]]
-	- [[Knight's Helmet]]
-	- [[Last Stand Helmet]]
-	- [[Leather Armor]]
-	- [[Lockpicks]]
-	- [[Longbow]]
-	- [[Longsword]]
-	- [[Mace]]
-	- [[Minor Healing Potion]]
-	- [[Mirror Shield]]
-	- [[Musket]]
-	- [[Oil Lantern]]
-	- [[Pike]]
-	- [[Pistol]]
-	- [[Plate Armor]]
-	- [[Quarterstaff]]
-	- [[Quilted Jacket]]
-	- [[Radio]]
-	- [[Rapier]]
-	- [[Rations]]
-	- [[Rifle]]
-	- [[Rope]]
-	- [[Round Shield]]
-	- [[Rusty Shortsword]]
-	- [[Saber]]
-	- [[Shortbow]]
-	- [[Shortsword]]
-	- [[Sleeping Bag]]
-	- [[Sling]]
-	- [[Smoke Bomb]]
-	- [[Spear]]
-	- [[Spyglass]]
-	- [[Steel Helmet]]
-	- [[Stimulant]]
-	- [[Tent]]
-	- [[Throwing Net]]
-	- [[Thunder Saber]]
-	- [[Tool Kit]]
-	- [[Torch]]
-	- [[Tower Shield]]
-	- [[Trident]]
-	- [[Warhammer]]
-	- [[Warlord's Helmet]]
-	- [[Waterskin]]
-	- [[Weapon Poison]]
-	- [[Whip]]
-	- [[Worn Helmet]]
+	- [Acid Vial](./Items/Acid%20Vial.md)
+	- [Antidote](./Items/Antidote.md)
+	- [Assault Rifle](./Items/Assault%20Rifle.md)
+	- [Backpack](./Items/Backpack.md)
+	- [Ballistic Vest](./Items/Ballistic%20Vest.md)
+	- [Bandage Kit](./Items/Bandage%20Kit.md)
+	- [Bolas](./Items/Bolas.md)
+	- [Brass Knuckles](./Items/Brass%20Knuckles.md)
+	- [Chainmail](./Items/Chainmail.md)
+	- [Club](./Items/Club.md)
+	- [Compass](./Items/Compass.md)
+	- [Crossbow](./Items/Crossbow.md)
+	- [Dagger](./Items/Dagger.md)
+	- [Double-Barreled Shotgun](./Items/Double-Barreled%20Shotgun.md)
+	- [Explosive Rapier](./Items/Explosive%20Rapier.md)
+	- [Flail](./Items/Flail.md)
+	- [Flashbang Grenade](./Items/Flashbang%20Grenade.md)
+	- [Flashlight](./Items/Flashlight.md)
+	- [Fragmentation Grenade](./Items/Fragmentation%20Grenade.md)
+	- [Gas Mask](./Items/Gas%20Mask.md)
+	- [Grappling Hook](./Items/Grappling%20Hook.md)
+	- [Greataxe](./Items/Greataxe.md)
+	- [Greater Healing Potion](./Items/Greater%20Healing%20Potion.md)
+	- [Greatsword](./Items/Greatsword.md)
+	- [Halberd](./Items/Halberd.md)
+	- [Handaxe](./Items/Handaxe.md)
+	- [Heavy Crossbow](./Items/Heavy%20Crossbow.md)
+	- [Incendiary Bottle](./Items/Incendiary%20Bottle.md)
+	- [Katana](./Items/Katana.md)
+	- [Knight's Helmet](./Items/Knight's%20Helmet.md)
+	- [Last Stand Helmet](./Items/Last%20Stand%20Helmet.md)
+	- [Leather Armor](./Items/Leather%20Armor.md)
+	- [Lockpicks](./Items/Lockpicks.md)
+	- [Longbow](./Items/Longbow.md)
+	- [Longsword](./Items/Longsword.md)
+	- [Mace](./Items/Mace.md)
+	- [Minor Healing Potion](./Items/Minor%20Healing%20Potion.md)
+	- [Mirror Shield](./Items/Mirror%20Shield.md)
+	- [Musket](./Items/Musket.md)
+	- [Oil Lantern](./Items/Oil%20Lantern.md)
+	- [Pike](./Items/Pike.md)
+	- [Pistol](./Items/Pistol.md)
+	- [Plate Armor](./Items/Plate%20Armor.md)
+	- [Quarterstaff](./Items/Quarterstaff.md)
+	- [Quilted Jacket](./Items/Quilted%20Jacket.md)
+	- [Radio](./Items/Radio.md)
+	- [Rapier](./Items/Rapier.md)
+	- [Rations](./Items/Rations.md)
+	- [Rifle](./Items/Rifle.md)
+	- [Rope](./Items/Rope.md)
+	- [Round Shield](./Items/Round%20Shield.md)
+	- [Rusty Shortsword](./Items/Rusty%20Shortsword.md)
+	- [Saber](./Items/Saber.md)
+	- [Shortbow](./Items/Shortbow.md)
+	- [Shortsword](./Items/Shortsword.md)
+	- [Sleeping Bag](./Items/Sleeping%20Bag.md)
+	- [Sling](./Items/Sling.md)
+	- [Smoke Bomb](./Items/Smoke%20Bomb.md)
+	- [Spear](./Items/Spear.md)
+	- [Spyglass](./Items/Spyglass.md)
+	- [Steel Helmet](./Items/Steel%20Helmet.md)
+	- [Stimulant](./Items/Stimulant.md)
+	- [Tent](./Items/Tent.md)
+	- [Throwing Net](./Items/Throwing%20Net.md)
+	- [Thunder Saber](./Items/Thunder%20Saber.md)
+	- [Tool Kit](./Items/Tool%20Kit.md)
+	- [Torch](./Items/Torch.md)
+	- [Tower Shield](./Items/Tower%20Shield.md)
+	- [Trident](./Items/Trident.md)
+	- [Warhammer](./Items/Warhammer.md)
+	- [Warlord's Helmet](./Items/Warlord's%20Helmet.md)
+	- [Waterskin](./Items/Waterskin.md)
+	- [Weapon Poison](./Items/Weapon%20Poison.md)
+	- [Whip](./Items/Whip.md)
+	- [Worn Helmet](./Items/Worn%20Helmet.md)
 - **Traits**
-	- [[Bad Liar]]
-	- [[Bladed Weapon Proficiency]]
-	- [[Callousness]]
-	- [[Discipline]]
-	- [[Fast]]
-	- [[Fear of Heights]]
-	- [[Field Medic]]
-	- [[Fiery Nature]]
-	- [[Guild Member]]
-	- [[Keen Hearing]]
-	- [[Law-Abiding]]
-	- [[Lucky]]
-	- [[Mechanic]]
-	- [[Night Vision]]
-	- [[Oath]]
-	- [[Spider Sense]]
-	- [[Sturdy Build]]
-	- [[Tireless]]
-	- [[Tracker]]
-- [[Database.base|Database]]
+	- [Bad Liar](./Traits/Bad%20Liar.md)
+	- [Bladed Weapon Proficiency](./Traits/Bladed%20Weapon%20Proficiency.md)
+	- [Callousness](./Traits/Callousness.md)
+	- [Discipline](./Traits/Discipline.md)
+	- [Fast](./Traits/Fast.md)
+	- [Fear of Heights](./Traits/Fear%20of%20Heights.md)
+	- [Field Medic](./Traits/Field%20Medic.md)
+	- [Fiery Nature](./Traits/Fiery%20Nature.md)
+	- [Guild Member](./Traits/Guild%20Member.md)
+	- [Keen Hearing](./Traits/Keen%20Hearing.md)
+	- [Law-Abiding](./Traits/Law-Abiding.md)
+	- [Lucky](./Traits/Lucky.md)
+	- [Mechanic](./Traits/Mechanic.md)
+	- [Night Vision](./Traits/Night%20Vision.md)
+	- [Oath](./Traits/Oath.md)
+	- [Spider Sense](./Traits/Spider%20Sense.md)
+	- [Sturdy Build](./Traits/Sturdy%20Build.md)
+	- [Tireless](./Traits/Tireless.md)
+	- [Tracker](./Traits/Tracker.md)
+- [Database](./Database.base)
 
 %% End Waypoint %%
+

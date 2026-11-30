@@ -11,6 +11,7 @@ views:
       property: Тип
       direction: ASC
     groupOrder:
+      - персонаж
       - черта
       - способность
       - предмет
