@@ -91,6 +91,8 @@
 
 ---
 
+![Nimora](../assets/nimora/dark/Main%20Banner%20Dark.png)
+
 # Preface
 
 ## Description
@@ -145,15 +147,15 @@ Using **ranks** is strongly recommended wherever you need to indicate strength, 
 
 **Ranks**:
 
-| Rank | Modifier | Description |
-| ---- | -------- | ----------- |
-| **F** | `-6` | Absolutely nothing. An **item** at this rank is literally useless rubbish or dust. As the rank of the *Body* **attribute**, it might describe a mosquito. |
-| **E** | `-4` | A person with no relevant talent or skill. A sword of this **rank** would be rusty and still functional, but poorly suited to real fighting. |
-| **D** | `-2` | An **item** of this quality is fairly ordinary, but worth at least some money. Someone who has only just learned to read in a typical medieval fantasy setting probably has this **rank** in *Mind*. |
-| **C** | `0` | This **rank** describes solid, good-quality things. Soldiers in a small town's garrison have a full set of equipment, both armor and weapons, of this **rank**. Someone who has learned to hold a weapon and completed basic training has roughly this **rank** in using it. |
-| **B** | `+2` | People of this **rank** can already solve many problems on their own. "Excellent" is a good description. Expensive books, a master smith's standard sword, and similar things belong here. These heights can be reached through effort alone. |
-| **A** | `+4` | A genuinely exceptional **rank**. Reaching it means surpassing about 90% of those around you. Hard work alone is no longer enough: considerable talent and experience are needed. Martial arts masters have roughly this **rank** in their fighting skills. |
-| **S** | `+6` | This **rank** is extremely broad because comparisons become difficult when the subjects are *legendary*. It marks exceptional uniqueness and should be used carefully.<br>Literally a ***"Legendary Rank"***, beyond the understanding of "ordinary mortals." |
+| Rank  | Modifier | Description                                                                                                                                                                                                                                                                  |
+| ----- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **F** | `-6`     | Absolutely nothing. An **item** at this rank is literally useless rubbish or dust. As the rank of the *Body* **attribute**, it might describe a mosquito.                                                                                                                    |
+| **E** | `-4`     | A person with no relevant talent or skill. A sword of this **rank** would be rusty and still functional, but poorly suited to real fighting.                                                                                                                                 |
+| **D** | `-2`     | An **item** of this quality is fairly ordinary, but worth at least some money. Someone who has only just learned to read in a typical medieval fantasy setting probably has this **rank** in *Mind*.                                                                         |
+| **C** | `0`      | This **rank** describes solid, good-quality things. Soldiers in a small town's garrison have a full set of equipment, both armor and weapons, of this **rank**. Someone who has learned to hold a weapon and completed basic training has roughly this **rank** in using it. |
+| **B** | `+2`     | People of this **rank** can already solve many problems on their own. "Excellent" is a good description. Expensive books, a master smith's standard sword, and similar things belong here. These heights can be reached through effort alone.                                |
+| **A** | `+4`     | A genuinely exceptional **rank**. Reaching it means surpassing about 90% of those around you. Hard work alone is no longer enough: considerable talent and experience are needed. Martial arts masters have roughly this **rank** in their fighting skills.                  |
+| **S** | `+6`     | This **rank** is extremely broad because comparisons become difficult when the subjects are *legendary*. It marks exceptional uniqueness and should be used carefully.<br>Literally a ***"Legendary Rank"***, beyond the understanding of "ordinary mortals."                |
 
 To describe especially weak or powerful **characters** and **items**, repeat the extreme **ranks**, such as *SSS* or *FFF*.
 To show an intermediate stage between **ranks**, use notation such as *B+*: better than *B*, but not yet *A*. This adds +1 to the original *modifier*.

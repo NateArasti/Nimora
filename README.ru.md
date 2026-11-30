@@ -35,6 +35,7 @@
 
 - [Nimora Cards](.obsidian/plugins/nimora-cards/README.ru.md) — плагин для карточного вида Bases с предпросмотром заметок, окраской изображений, тегами и сворачиваемыми группами.
 - [NimoraTheme](.obsidian/themes/NimoraTheme/README.ru.md) — пользовательская тема с тёмным и светлым режимами и встроенным шрифтом EB Garamond.
+- [Themed Images](.obsidian/plugins/themed-images/README.ru.md) — плагин для переключения изображений между светлыми и тёмными версиями по настраиваемым парам файлов с сохранением ссылок в Markdown.
 
 ## Лицензия
 

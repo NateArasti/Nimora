@@ -1,0 +1,30 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_24_114)">
+<path d="M256 0H0V256H256V0Z" fill="#38271D"/>
+<path d="M20 64V20H64" stroke-width="1.2" stroke="#BB9457"/>
+<path opacity="0.35" d="M30 64V40L40 30H64" stroke-width="1.2" stroke="#BB9457"/>
+<path d="M20 10L30 20L20 30L10 20L20 10Z" fill="#6F1D1B" stroke-width="1.2" stroke="#BB9457"/>
+<path d="M64 20H192" stroke-width="1.2" stroke="#BB9457"/>
+<path opacity="0.35" d="M64 30H192" stroke-width="1.2" stroke="#BB9457"/>
+<path d="M236 64V20H192" stroke-width="1.2" stroke="#BB9457"/>
+<path opacity="0.35" d="M226 64V40L216 30H192" stroke-width="1.2" stroke="#BB9457"/>
+<path d="M236 10L226 20L236 30L246 20L236 10Z" fill="#6F1D1B" stroke-width="1.2" stroke="#BB9457"/>
+<path d="M20 64V192" stroke-width="1.2" stroke="#BB9457"/>
+<path opacity="0.35" d="M30 64V192" stroke-width="1.2" stroke="#BB9457"/>
+<path d="M236 64V192" stroke-width="1.2" stroke="#BB9457"/>
+<path opacity="0.35" d="M226 64V192" stroke-width="1.2" stroke="#BB9457"/>
+<path d="M20 192V236H64" stroke-width="1.2" stroke="#BB9457"/>
+<path opacity="0.35" d="M30 192V216L40 226H64" stroke-width="1.2" stroke="#BB9457"/>
+<path d="M20 246L30 236L20 226L10 236L20 246Z" fill="#6F1D1B" stroke-width="1.2" stroke="#BB9457"/>
+<path d="M64 236H192" stroke-width="1.2" stroke="#BB9457"/>
+<path opacity="0.35" d="M64 226H192" stroke-width="1.2" stroke="#BB9457"/>
+<path d="M236 192V236H192" stroke-width="1.2" stroke="#BB9457"/>
+<path opacity="0.35" d="M226 192V216L216 226H192" stroke-width="1.2" stroke="#BB9457"/>
+<path d="M236 246L226 236L236 226L246 236L236 246Z" fill="#6F1D1B" stroke-width="1.2" stroke="#BB9457"/>
+</g>
+<defs>
+<clipPath id="clip0_24_114">
+<rect width="256" height="256" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,24 @@
+.themed-images-settings .themed-images-pair {
+  border-top: 1px solid var(--background-modifier-border);
+  margin-top: 16px;
+  padding-top: 8px;
+}
+
+.themed-images-settings .themed-images-path {
+  width: min(420px, 45vw);
+}
+
+@media (max-width: 600px) {
+  .themed-images-settings .setting-item {
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+
+  .themed-images-settings .setting-item-control {
+    flex-wrap: wrap;
+  }
+
+  .themed-images-settings .themed-images-path {
+    width: 100%;
+  }
+}

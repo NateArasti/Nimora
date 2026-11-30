@@ -1,0 +1,9 @@
+{
+  "id": "themed-images",
+  "name": "Themed Images",
+  "version": "0.1.0",
+  "minAppVersion": "1.6.6",
+  "description": "Switch vault images between light and dark variants without changing Markdown links.",
+  "author": "Arasti",
+  "isDesktopOnly": false
+}

@@ -1,0 +1,11 @@
+{
+  "pairs": [
+    {
+      "id": "nimora-banner",
+      "name": "Nimora banner",
+      "enabled": true,
+      "lightPath": "assets/nimora/light/Main Banner Light.png",
+      "darkPath": "assets/nimora/dark/Main Banner Dark.png"
+    }
+  ]
+}
