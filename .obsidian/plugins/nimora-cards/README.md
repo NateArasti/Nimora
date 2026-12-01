@@ -42,6 +42,10 @@ Cards use HTML/CSS layouts: Grid and Flex arrange fields, while CSS draws frames
 
 The font loads from `EBGaramond-Variable.ttf` and `EBGaramond-Italic-Variable.ttf` under `themes/NimoraTheme/fonts` in the Obsidian configuration folder. NimoraTheme does not need to be the active theme.
 
+## Development
+
+Plugin source is in `src/main.js`; shared card markup is in `card-renderer.cjs`, with field definitions in `card-schema.json`. The [PDF builder](../../../tools/pdf/README.md) uses the same markup, schema, and CSS. After changing source, markup, or schema, run `npm --prefix tools/pdf run build:cards` from the vault root and reload the plugin.
+
 ## Excluding a Note from Tinting
 
 Add a checkbox property named **noTint** to the note and enable it. In Markdown, it looks like this:

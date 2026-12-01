@@ -42,6 +42,10 @@
 
 Шрифт загружается из файлов `EBGaramond-Variable.ttf` и `EBGaramond-Italic-Variable.ttf` в каталоге `themes/NimoraTheme/fonts` внутри папки конфигурации Obsidian. Выбирать NimoraTheme текущей темой не обязательно.
 
+## Разработка
+
+Исходник плагина находится в `src/main.js`, общая разметка карточек — в `card-renderer.cjs`, схема полей — в `card-schema.json`. Эти же разметка, схема и CSS используются [сборщиком PDF](../../../tools/pdf/README.ru.md). После изменения исходника, разметки или схемы выполните `npm --prefix tools/pdf run build:cards` в корне хранилища и перезагрузите плагин.
+
 ## Исключение из окраски
 
 Добавьте в свойства заметки переключатель **noTint** и включите его. В Markdown это выглядит так:

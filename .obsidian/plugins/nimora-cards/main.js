@@ -1,22 +1,185 @@
-const { BasesView, Component, Keymap, ListValue, MarkdownRenderer, Plugin, parsePropertyId, setIcon } = require("obsidian");
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __commonJS = (cb, mod) => function __require() {
+  try {
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  } catch (e) {
+    throw mod = 0, e;
+  }
+};
 
-const VIEW_TYPE = "nimora-cards";
-const LIGHT_THEME_ACCENT = "#6f1d1b";
-const RANK_MODIFIERS = { F: -6, E: -4, D: -2, C: 0, B: 2, A: 4, S: 6 };
-let nextTintId = 0;
+// ../../.obsidian/plugins/nimora-cards/card-renderer.cjs
+var require_card_renderer = __commonJS({
+  "../../.obsidian/plugins/nimora-cards/card-renderer.cjs"(exports2, module2) {
+    function element(parent, tag, className, text) {
+      const el = parent.ownerDocument.createElement(tag);
+      if (className) el.className = className;
+      if (text != null) el.textContent = String(text);
+      parent.append(el);
+      return el;
+    }
+    function createCardElements2(document) {
+      const el = document.createElement("article");
+      el.className = "nimora-cards-card bases-cards-item";
+      const faceEl = element(el, "div", "nimora-cards-face");
+      const detailsEl = element(faceEl, "div", "nimora-cards-details");
+      const headerEl = element(detailsEl, "div", "nimora-cards-header");
+      const rankEl = element(headerEl, "div", "nimora-cards-box nimora-cards-rank");
+      const rankLabelEl = element(rankEl, "div", "nimora-cards-field-label");
+      const rankValueEl = element(rankEl, "div", "nimora-cards-field-value");
+      const titleEl = element(headerEl, "div", "nimora-cards-box nimora-cards-title");
+      const counterEl = element(headerEl, "div", "nimora-cards-box nimora-cards-counter");
+      const statsEl = element(detailsEl, "div", "nimora-cards-stats");
+      const attributesEl = element(detailsEl, "div", "nimora-cards-attributes");
+      const portraitEl = element(faceEl, "div", "nimora-cards-portrait");
+      const previewEl = element(portraitEl, "div", "nimora-cards-preview");
+      const descriptionEl = element(faceEl, "div", "nimora-cards-box nimora-cards-description");
+      const descriptionContentEl = element(descriptionEl, "div", "nimora-cards-description-content");
+      const propertiesEl = element(descriptionContentEl, "div", "nimora-cards-properties");
+      const bodyEl = element(descriptionContentEl, "div", "nimora-cards-body");
+      const tagsEl = element(el, "div", "nimora-cards-tags");
+      tagsEl.hidden = true;
+      return {
+        el,
+        faceEl,
+        previewEl,
+        portraitEl,
+        titleEl,
+        rankEl,
+        rankLabelEl,
+        rankValueEl,
+        counterEl,
+        descriptionEl,
+        descriptionContentEl,
+        propertiesEl,
+        bodyEl,
+        statsEl,
+        attributesEl,
+        tagsEl
+      };
+    }
+    function getField(fields, aliases, fallback = "\u2014") {
+      for (const key of aliases) if (fields[key] != null) return fields[key];
+      return fallback;
+    }
+    function createStat(parent, label, value, field) {
+      const stat = element(parent, "div", "nimora-cards-box nimora-cards-stat");
+      if (field) stat.dataset.field = field;
+      stat.setAttribute("aria-label", `${label}: ${value}`);
+      element(stat, "div", "nimora-cards-field-label", label);
+      element(stat, "div", "nimora-cards-field-value", value);
+      return stat;
+    }
+    function updateCardLayout2(card, fields, schema, basename, language) {
+      const get = (key, fallback) => getField(fields, schema.fields[key], fallback);
+      language ??= fields[schema.languageField] != null ? "ru" : "en";
+      const label = (labels) => labels[language] ?? labels.en ?? Object.values(labels)[0];
+      const character = schema.characterTypes.includes(String(get("type", "")).trim().toLowerCase());
+      const large = !character && get("large", false) === true;
+      const rank = get("rank", "");
+      const rawCount = get("count", "");
+      const count = String(rawCount).trim() === "" ? 1 : rawCount;
+      const showRank = String(rank).trim() !== "";
+      const hasDescription = !character && Boolean(card.propertiesEl.textContent.trim() || card.bodyEl.textContent.trim() || card.bodyEl.querySelector("table, hr, svg, canvas, video, audio, iframe"));
+      for (const [name, value] of Object.entries({
+        "is-wide": character || large,
+        "is-character": character,
+        "has-description": hasDescription,
+        "no-rank": !showRank,
+        "no-tint": get("noTint", false) === true
+      })) {
+        card.el.classList.toggle(name, value);
+      }
+      card.el.dataset.language = language;
+      card.el.style.setProperty("--nimora-design-width", character || large ? 520 : 252);
+      card.rankEl.hidden = !showRank;
+      card.counterEl.hidden = character;
+      card.descriptionEl.hidden = !hasDescription;
+      card.statsEl.hidden = !character;
+      card.attributesEl.hidden = !character;
+      card.rankLabelEl.hidden = !character;
+      card.rankLabelEl.textContent = label(schema.rankLabel);
+      card.rankValueEl.textContent = String(rank);
+      card.counterEl.textContent = character ? "" : `x${count}`;
+      card.titleEl.textContent = String(get("name", basename));
+      card.el.setAttribute("aria-label", card.titleEl.textContent);
+      card.titleEl.title = card.titleEl.textContent;
+      card.statsEl.replaceChildren();
+      card.attributesEl.replaceChildren();
+      if (!character) return;
+      for (const stat of schema.stats) {
+        createStat(card.statsEl, label(stat.labels), stat.fields.map((keys) => getField(fields, keys)).join(" / "), stat.id);
+      }
+      for (const attr of schema.attributes) {
+        const value = getField(fields, attr.fields);
+        const attribute = element(card.attributesEl, "div", "nimora-cards-attribute");
+        createStat(attribute, label(attr.labels), value);
+        const normalized = [...String(value).trim().toUpperCase()].map((c) => schema.rankAliases[c] ?? c).join("");
+        const modifier = schema.modifiers[normalized];
+        element(attribute, "div", "nimora-cards-modifier", modifier == null ? "\u2014" : modifier > 0 ? `+${modifier}` : modifier);
+      }
+    }
+    module2.exports = { createCardElements: createCardElements2, updateCardLayout: updateCardLayout2, getField };
+  }
+});
 
-class GalleryView extends BasesView {
+// ../../.obsidian/plugins/nimora-cards/card-schema.json
+var require_card_schema = __commonJS({
+  "../../.obsidian/plugins/nimora-cards/card-schema.json"(exports2, module2) {
+    module2.exports = {
+      fields: {
+        type: ["\u0422\u0438\u043F", "Type"],
+        name: ["\u0418\u043C\u044F", "Name"],
+        rank: ["\u0420\u0430\u043D\u0433", "Rank"],
+        count: ["\u041A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E", "Count"],
+        large: ["\u0411\u043E\u043B\u044C\u0448\u0430\u044F \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430", "Large Card"],
+        noTint: ["noTint"]
+      },
+      characterTypes: ["\u043F\u0435\u0440\u0441\u043E\u043D\u0430\u0436", "character"],
+      languageField: "\u0422\u0438\u043F",
+      rankLabel: { ru: "\u0420\u0410\u041D\u0413", en: "RANK" },
+      rankAliases: { \u0421: "C", \u0410: "A", \u0412: "B", \u0415: "E" },
+      modifiers: { F: -6, E: -4, D: -2, C: 0, B: 2, A: 4, S: 6 },
+      stats: [
+        { id: "hp", labels: { ru: "\u041E\u0417", en: "HP" }, fields: [["\u041E\u0417", "HP"], ["\u041C\u0430\u043A\u0441\u0438\u043C\u0443\u043C \u041E\u0417", "Maximum HP"]] },
+        { id: "temp-hp", labels: { ru: "\u0412\u0420\u0415\u041C\u0415\u041D\u041D\u041E\u0415 \u041E\u0417", en: "TEMP HP" }, fields: [["\u0412\u0440\u0435\u043C\u0435\u043D\u043D\u043E\u0435 \u041E\u0417", "Temporary HP"]] },
+        { id: "hit-die", labels: { ru: "\u041A\u041E\u0421\u0422\u042C \u0425\u0418\u0422\u041E\u0412", en: "HIT DIE" }, fields: [["\u041A\u043E\u0441\u0442\u044C \u0425\u0438\u0442\u043E\u0432", "Hit Die"]] },
+        { id: "hp-lvl", labels: { ru: "\u0423\u0420\u041E\u0412\u0415\u041D\u042C \u041E\u0417", en: "HP LVL" }, fields: [["\u0423\u0440\u043E\u0432\u0435\u043D\u044C \u041E\u0417", "HP Level"]] },
+        { id: "exhaustion", labels: { ru: "\u0418\u0421\u0422\u041E\u0429\u0415\u041D\u0418\u0415", en: "EXHAUSTION" }, fields: [["\u0418\u0441\u0442\u043E\u0449\u0435\u043D\u0438\u0435", "Exhaustion"], ["\u0428\u0430\u0433 \u0418\u0441\u0442\u043E\u0449\u0435\u043D\u0438\u044F", "Exhaustion Step"]] },
+        { id: "dr", labels: { ru: "\u0421\u0417", en: "DR" }, fields: [["\u0421\u0417", "DR"]] },
+        { id: "speed", labels: { ru: "\u0421\u041A\u041E\u0420\u041E\u0421\u0422\u042C", en: "SPEED" }, fields: [["\u0421\u043A\u043E\u0440\u043E\u0441\u0442\u044C", "Speed"]] },
+        { id: "initiative", labels: { ru: "\u0418\u041D\u0418\u0426\u0418\u0410\u0422\u0418\u0412\u0410", en: "INITIATIVE" }, fields: [["\u0418\u043D\u0438\u0446\u0438\u0430\u0442\u0438\u0432\u0430", "Initiative"]] }
+      ],
+      attributes: [
+        { fields: ["\u0422\u0435\u043B\u043E", "Body"], labels: { ru: "\u0422\u0415\u041B\u041E", en: "BODY" } },
+        { fields: ["\u0420\u0430\u0437\u0443\u043C", "Mind"], labels: { ru: "\u0420\u0410\u0417\u0423\u041C", en: "MIND" } },
+        { fields: ["\u0412\u043E\u043B\u044F", "Will"], labels: { ru: "\u0412\u041E\u041B\u042F", en: "WILL" } },
+        { fields: ["\u041B\u043E\u0432\u043A\u043E\u0441\u0442\u044C", "Agility"], labels: { ru: "\u041B\u041E\u0412\u041A\u041E\u0421\u0422\u042C", en: "AGILITY" } },
+        { fields: ["\u0418\u043D\u0442\u0443\u0438\u0446\u0438\u044F", "Intuition"], labels: { ru: "\u0418\u041D\u0422\u0423\u0418\u0426\u0418\u042F", en: "INTUITION" } },
+        { fields: ["\u0412\u043B\u0438\u044F\u043D\u0438\u0435", "Influence"], labels: { ru: "\u0412\u041B\u0418\u042F\u041D\u0418\u0415", en: "INFLUENCE" } }
+      ]
+    };
+  }
+});
+
+// ../../.obsidian/plugins/nimora-cards/src/main.js
+var { BasesView, Component, Keymap, ListValue, MarkdownRenderer, Plugin, parsePropertyId, setIcon } = require("obsidian");
+var VIEW_TYPE = "nimora-cards";
+var LIGHT_THEME_ACCENT = "#6f1d1b";
+var { createCardElements, updateCardLayout } = require_card_renderer();
+var cardSchema = require_card_schema();
+var nextTintId = 0;
+var GalleryView = class extends BasesView {
   constructor(controller, parentEl) {
     super(controller);
     this.type = VIEW_TYPE;
-    this.cards = new Map();
+    this.cards = /* @__PURE__ */ new Map();
     this.disposed = false;
     this.containerEl = parentEl.createDiv({ cls: "nimora-cards bases-cards-container" });
     this.fontStyleEl = this.containerEl.createEl("style");
     const fontDirectory = `${this.app.vault.configDir}/themes/NimoraTheme/fonts`;
     this.fontStyleEl.textContent = [
       ["EBGaramond-Variable.ttf", "normal"],
-      ["EBGaramond-Italic-Variable.ttf", "italic"],
+      ["EBGaramond-Italic-Variable.ttf", "italic"]
     ].map(([file, style]) => {
       const url = this.app.vault.adapter.getResourcePath(`${fontDirectory}/${file}`);
       return `@font-face { font-family: "Nimora Cards EB Garamond"; src: url(${JSON.stringify(url)}); font-style: ${style}; font-weight: 400 800; font-display: swap; }`;
@@ -31,7 +194,6 @@ class GalleryView extends BasesView {
         if (card) void this.renderPreview(card);
       }
     }, { root: this.containerEl, rootMargin: "200px" });
-
     this.registerEvent(this.app.vault.on("modify", (file) => {
       const card = this.cards.get(file.path);
       if (card) this.refreshCard(card);
@@ -41,20 +203,18 @@ class GalleryView extends BasesView {
       if (card) this.refreshCard(card);
     }));
   }
-
   onDataUpdated() {
     if (this.disposed) return;
     const width = this.getSize("cardSize", 252, 160, 600);
     this.containerEl.style.setProperty("--nimora-cards-width", `${width}px`);
     this.containerEl.toggleClass("tint-images", this.config.get("tintImages") !== false);
     const scrollTop = this.containerEl.scrollTop;
-    const active = new Set();
+    const active = /* @__PURE__ */ new Set();
     const sections = [];
     const properties = this.config.getOrder().filter((property) => property !== "file.name");
     const savedGroups = this.config.get("nimoraCardsCollapsedGroups");
     const collapsedGroups = new Set(Array.isArray(savedGroups) ? savedGroups : []);
     const groupProperty = this.config.get("groupBy")?.property ?? "";
-
     for (const group of this.data.groupedData) {
       const entries = group.entries.filter((entry) => entry.file.extension === "md");
       if (!entries.length) continue;
@@ -90,13 +250,11 @@ class GalleryView extends BasesView {
           const value = entry.getValue(property);
           if (!value || !value.isTruthy()) continue;
           const { type, name } = parsePropertyId(property);
-          if (type !== "formula" && ["Тип", "Type", "Имя", "Name", "Ранг", "Rank", "Количество", "Count", "Большая карточка", "Large Card", "noTint"].includes(name)) {
+          if (type !== "formula" && ["\u0422\u0438\u043F", "Type", "\u0418\u043C\u044F", "Name", "\u0420\u0430\u043D\u0433", "Rank", "\u041A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E", "Count", "\u0411\u043E\u043B\u044C\u0448\u0430\u044F \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430", "Large Card", "noTint"].includes(name)) {
             continue;
           }
           if (name === "tags" && type !== "formula") {
-            const tags = value instanceof ListValue
-              ? Array.from({ length: value.length() }, (_, index) => value.get(index))
-              : [value];
+            const tags = value instanceof ListValue ? Array.from({ length: value.length() }, (_, index) => value.get(index)) : [value];
             for (const tag of tags) {
               if (tag.isTruthy()) card.tagsEl.createSpan({ cls: "nimora-cards-tag", text: tag.toString() });
             }
@@ -114,7 +272,6 @@ class GalleryView extends BasesView {
       }
       sections.push(section);
     }
-
     for (const [path, card] of this.cards) {
       if (active.has(path)) continue;
       this.observer.unobserve(card.el);
@@ -123,16 +280,14 @@ class GalleryView extends BasesView {
     }
     this.containerEl.replaceChildren(this.fontStyleEl, this.tintFilterEl, ...sections);
     if (!sections.length) {
-      this.containerEl.createDiv({ cls: "nimora-cards-empty", text: "Нет заметок для отображения." });
+      this.containerEl.createDiv({ cls: "nimora-cards-empty", text: "\u041D\u0435\u0442 \u0437\u0430\u043C\u0435\u0442\u043E\u043A \u0434\u043B\u044F \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F." });
     }
     this.containerEl.scrollTop = scrollTop;
   }
-
   getSize(key, fallback, min, max) {
     const value = Number(this.config.get(key));
     return Number.isFinite(value) && value > 0 ? Math.max(min, Math.min(max, value)) : fallback;
   }
-
   createTintFilter() {
     const namespace = "http://www.w3.org/2000/svg";
     const createSvg = (tag) => this.containerEl.ownerDocument.createElementNS(namespace, tag);
@@ -161,34 +316,19 @@ class GalleryView extends BasesView {
     this.containerEl.style.setProperty("--nimora-cards-image-filter", `url("#${filter.id}")`);
     return svg;
   }
-
   createCard(file) {
-    const el = this.containerEl.ownerDocument.createElement("article");
-    el.className = "nimora-cards-card bases-cards-item";
+    const card = {
+      ...createCardElements(this.containerEl.ownerDocument),
+      file,
+      version: 0,
+      rendered: false,
+      mtime: file.stat.mtime,
+      component: null
+    };
+    const { el } = card;
     el.dataset.path = file.path;
     el.tabIndex = 0;
     el.setAttribute("role", "link");
-    const faceEl = el.createDiv({ cls: "nimora-cards-face" });
-    const detailsEl = faceEl.createDiv({ cls: "nimora-cards-details" });
-    const headerEl = detailsEl.createDiv({ cls: "nimora-cards-header" });
-    const rankEl = headerEl.createDiv({ cls: "nimora-cards-box nimora-cards-rank" });
-    const rankLabelEl = rankEl.createDiv({ cls: "nimora-cards-field-label" });
-    const rankValueEl = rankEl.createDiv({ cls: "nimora-cards-field-value" });
-    const titleEl = headerEl.createDiv({ cls: "nimora-cards-box nimora-cards-title", text: file.basename });
-    const counterEl = headerEl.createDiv({ cls: "nimora-cards-box nimora-cards-counter" });
-    const statsEl = detailsEl.createDiv({ cls: "nimora-cards-stats" });
-    const attributesEl = detailsEl.createDiv({ cls: "nimora-cards-attributes" });
-    const portraitEl = faceEl.createDiv({ cls: "nimora-cards-portrait" });
-    const previewEl = portraitEl.createDiv({ cls: "nimora-cards-preview" });
-    const descriptionEl = faceEl.createDiv({ cls: "nimora-cards-box nimora-cards-description" });
-    const descriptionContentEl = descriptionEl.createDiv({ cls: "nimora-cards-description-content" });
-    const propertiesEl = descriptionContentEl.createDiv({ cls: "nimora-cards-properties" });
-    const bodyEl = descriptionContentEl.createDiv({ cls: "nimora-cards-body" });
-    const tagsEl = el.createDiv({ cls: "nimora-cards-tags" });
-    tagsEl.hidden = true;
-    const card = { file, el, faceEl, previewEl, portraitEl, titleEl, rankEl, rankLabelEl, rankValueEl,
-      counterEl, descriptionEl, descriptionContentEl, propertiesEl, bodyEl, statsEl, attributesEl, tagsEl, version: 0, rendered: false,
-      mtime: file.stat.mtime, component: null };
     const open = (event) => {
       if (event.button !== 0 && event.button !== 1) return;
       event.preventDefault();
@@ -204,80 +344,14 @@ class GalleryView extends BasesView {
     });
     return card;
   }
-
   updateCardLayout(card) {
     const fields = this.app.metadataCache.getFileCache(card.file)?.frontmatter ?? {};
-    const get = (ru, en, fallback = "—") => fields[ru] ?? fields[en] ?? fallback;
-    const character = ["персонаж", "character"].includes(String(get("Тип", "Type", "")).trim().toLowerCase());
-    const russian = fields["Тип"] != null;
-    const large = !character && get("Большая карточка", "Large Card", false) === true;
-    const rank = get("Ранг", "Rank", "");
-    const rawCount = get("Количество", "Count", "");
-    const count = String(rawCount).trim() === "" ? 1 : rawCount;
-    const showRank = String(rank).trim() !== "";
-    const hasDescription = !character && Boolean(card.propertiesEl.textContent.trim() || card.bodyEl.textContent.trim()
-      || card.bodyEl.querySelector("table, hr, svg, canvas, video, audio, iframe"));
-    card.el.toggleClass("is-wide", character || large);
-    card.el.toggleClass("is-character", character);
-    card.el.toggleClass("has-description", hasDescription);
-    card.el.toggleClass("no-rank", !showRank);
-    card.el.dataset.language = russian ? "ru" : "en";
-    card.el.style.setProperty("--nimora-design-width", character || large ? 520 : 252);
-    card.rankEl.hidden = !showRank;
-    card.counterEl.hidden = character;
-    card.descriptionEl.hidden = !hasDescription;
-    card.statsEl.hidden = !character;
-    card.attributesEl.hidden = !character;
-    card.rankLabelEl.hidden = !character;
-    card.rankLabelEl.textContent = russian ? "РАНГ" : "RANK";
-    card.rankValueEl.textContent = String(rank);
-    card.counterEl.textContent = character ? "" : `x${count}`;
-    card.titleEl.textContent = String(get("Имя", "Name", card.file.basename));
-    card.el.setAttribute("aria-label", card.titleEl.textContent);
-    card.titleEl.title = card.titleEl.textContent;
-    card.statsEl.empty();
-    card.attributesEl.empty();
-    if (!character) return;
-
-    const stats = [
-      ["ОЗ", "HP", `${get("ОЗ", "HP")} / ${get("Максимум ОЗ", "Maximum HP")}`],
-      ["ВРЕМЕННОЕ ОЗ", "TEMP HP", get("Временное ОЗ", "Temporary HP")],
-      ["КОСТЬ ХИТОВ", "HIT DIE", get("Кость Хитов", "Hit Die")],
-      ["УРОВЕНЬ ОЗ", "HP LVL", get("Уровень ОЗ", "HP Level")],
-      ["ИСТОЩЕНИЕ", "EXHAUSTION", `${get("Истощение", "Exhaustion")} / ${get("Шаг Истощения", "Exhaustion Step")}`],
-      ["СЗ", "DR", get("СЗ", "DR")],
-      ["СКОРОСТЬ", "SPEED", get("Скорость", "Speed")],
-      ["ИНИЦИАТИВА", "INITIATIVE", get("Инициатива", "Initiative")],
-    ];
-    for (const [ru, en, value] of stats) {
-      this.createStat(card.statsEl, russian ? ru : en, value, en.toLowerCase().replaceAll(" ", "-"));
-    }
-    const attributes = [["Тело", "Body"], ["Разум", "Mind"], ["Воля", "Will"],
-      ["Ловкость", "Agility"], ["Интуиция", "Intuition"], ["Влияние", "Influence"]];
-    for (const [ru, en] of attributes) {
-      const value = get(ru, en);
-      const attribute = card.attributesEl.createDiv({ cls: "nimora-cards-attribute" });
-      this.createStat(attribute, (russian ? ru : en).toUpperCase(), value);
-      const normalized = String(value).trim().toUpperCase().replace("С", "C").replace("А", "A").replace("В", "B").replace("Е", "E");
-      const modifier = RANK_MODIFIERS[normalized];
-      attribute.createDiv({ cls: "nimora-cards-modifier", text: modifier == null ? "—" : modifier > 0 ? `+${modifier}` : String(modifier) });
-    }
+    updateCardLayout(card, fields, cardSchema, card.file.basename);
   }
-
-  createStat(parent, label, value, field) {
-    const stat = parent.createDiv({ cls: "nimora-cards-box nimora-cards-stat" });
-    if (field) stat.dataset.field = field;
-    stat.setAttribute("aria-label", `${label}: ${value}`);
-    stat.createDiv({ cls: "nimora-cards-field-label", text: label });
-    stat.createDiv({ cls: "nimora-cards-field-value", text: String(value) });
-    return stat;
-  }
-
   updateCardTint(card) {
     const frontmatter = this.app.metadataCache.getFileCache(card.file)?.frontmatter;
     card.el.toggleClass("no-tint", frontmatter?.noTint === true);
   }
-
   refreshCard(card) {
     this.updateCardTint(card);
     this.clearCard(card);
@@ -289,7 +363,6 @@ class GalleryView extends BasesView {
     card.rendered = false;
     this.observer.observe(card.el);
   }
-
   clearCard(card) {
     card.version++;
     if (card.component) {
@@ -297,7 +370,6 @@ class GalleryView extends BasesView {
       card.component = null;
     }
   }
-
   async renderPreview(card) {
     if (this.disposed || card.rendered) return;
     card.rendered = true;
@@ -313,7 +385,6 @@ class GalleryView extends BasesView {
       content.inert = true;
       await MarkdownRenderer.render(this.app, body, content, card.file.path, component);
       if (stale()) return;
-
       const image = content.querySelector("img");
       if (image) {
         const cover = image.cloneNode(false);
@@ -337,12 +408,11 @@ class GalleryView extends BasesView {
       if (stale()) return;
       card.previewEl.removeClass("is-image", "is-text");
       card.previewEl.addClass("is-empty");
-      card.bodyEl.setText("Не удалось загрузить предпросмотр.");
+      card.bodyEl.setText("\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u043F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440.");
       this.updateCardLayout(card);
       console.error("Nimora Cards:", card.file.path, error);
     }
   }
-
   onunload() {
     this.disposed = true;
     this.observer.disconnect();
@@ -350,8 +420,7 @@ class GalleryView extends BasesView {
     this.cards.clear();
     this.containerEl.remove();
   }
-}
-
+};
 module.exports = class NimoraCardsPlugin extends Plugin {
   onload() {
     this.registerBasesView(VIEW_TYPE, {
@@ -359,9 +428,9 @@ module.exports = class NimoraCardsPlugin extends Plugin {
       icon: "lucide-gallery-horizontal-end",
       factory: (controller, containerEl) => new GalleryView(controller, containerEl),
       options: () => [
-        { type: "slider", key: "cardSize", displayName: "Ширина маленькой карточки", min: 160, max: 600, step: 10, default: 252 },
-        { type: "toggle", key: "tintImages", displayName: "Окрашивать изображения акцентным цветом светлой темы", default: true },
-      ],
+        { type: "slider", key: "cardSize", displayName: "\u0428\u0438\u0440\u0438\u043D\u0430 \u043C\u0430\u043B\u0435\u043D\u044C\u043A\u043E\u0439 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438", min: 160, max: 600, step: 10, default: 252 },
+        { type: "toggle", key: "tintImages", displayName: "\u041E\u043A\u0440\u0430\u0448\u0438\u0432\u0430\u0442\u044C \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F \u0430\u043A\u0446\u0435\u043D\u0442\u043D\u044B\u043C \u0446\u0432\u0435\u0442\u043E\u043C \u0441\u0432\u0435\u0442\u043B\u043E\u0439 \u0442\u0435\u043C\u044B", default: true }
+      ]
     });
   }
 };

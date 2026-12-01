@@ -1,0 +1,33 @@
+.card-group + .card-group { break-before: page; }
+.nimora-cards {
+  --nimora-cards-width: var(--book-card-width);
+  --nimora-cards-image-filter: url("#book-card-tint");
+}
+.nimora-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--nimora-cards-width));
+  grid-auto-flow: row dense;
+  justify-content: center;
+  margin: 5mm 0;
+}
+.nimora-cards-grid > .is-wide { grid-column: span 2; }
+.nimora-cards * { font-variant-ligatures: none; }
+.nimora-cards .nimora-cards-card { break-inside: avoid; cursor: auto; }
+.nimora-cards-content a { color: var(--link-color); }
+.nimora-cards-content code {
+  color: var(--code-normal);
+  background: var(--code-background);
+}
+.nimora-cards-content :is(h1, h2, h3, h4, h5, h6) {
+  break-before: auto;
+  color: var(--text-normal);
+  font-size: 1.2em;
+}
+.character-entry + .character-entry { break-before: page; }
+.character-sheet { margin: 5mm 0; break-inside: avoid; break-after: avoid; }
+.character-description { font-size: var(--book-font-size); line-height: 1.35; }
+.character-description > :first-child { margin-top: 0; }
+.character-description :is(h1, h2, h3, h4, h5, h6) { break-before: auto; font-size: 16pt; }
+.monochrome .nimora-cards.tint-images .nimora-cards-card:not(.no-tint) .nimora-cards-image {
+  filter: var(--nimora-cards-image-filter) grayscale(1) !important;
+}

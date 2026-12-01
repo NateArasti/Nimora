@@ -87,11 +87,9 @@
   - [Tools](#tools)
 - [Appendices](#appendices)
   - [Appendix A. Example Collection](#appendix-a-example-collection)
-  - [Appendix B. Supplements](#appendix-b-supplements)
+  - [Appendix B. Extensions](#appendix-b-extensions)
 
 ---
-
-![Nimora](../assets/nimora/dark/Main%20Banner%20Dark.png)
 
 # Preface
 
@@ -860,4 +858,4 @@ These tools can help you prepare and run games:
 # Appendices
 
 ## [Appendix A. Example Collection](Examples/Examples.md)
-## [Appendix B. Supplements](Supplements/Supplements.md)
+## [Appendix B. Extensions](Extensions/Extensions.md)

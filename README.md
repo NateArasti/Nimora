@@ -39,6 +39,10 @@ The following were also developed for working with the system:
 - [NimoraTheme](.obsidian/themes/NimoraTheme/README.md) — a custom theme with dark and light modes and the embedded EB Garamond font.
 - [Themed Images](.obsidian/plugins/themed-images/README.md) — a plugin that switches images between light and dark variants using configurable file pairs, while preserving Markdown links.
 
+## PDF
+
+Build the rules locally with a choice of language and theme, including a black-and-white version. See [PDF build](tools/pdf/README.md) for setup and configuration.
+
 ## License
 
 Nimora is licensed under [CC BY-SA 4.0](LICENSE.md).

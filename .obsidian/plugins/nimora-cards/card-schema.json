@@ -1,0 +1,33 @@
+{
+  "fields": {
+    "type": ["Тип", "Type"],
+    "name": ["Имя", "Name"],
+    "rank": ["Ранг", "Rank"],
+    "count": ["Количество", "Count"],
+    "large": ["Большая карточка", "Large Card"],
+    "noTint": ["noTint"]
+  },
+  "characterTypes": ["персонаж", "character"],
+  "languageField": "Тип",
+  "rankLabel": { "ru": "РАНГ", "en": "RANK" },
+  "rankAliases": { "С": "C", "А": "A", "В": "B", "Е": "E" },
+  "modifiers": { "F": -6, "E": -4, "D": -2, "C": 0, "B": 2, "A": 4, "S": 6 },
+  "stats": [
+    { "id": "hp", "labels": { "ru": "ОЗ", "en": "HP" }, "fields": [["ОЗ", "HP"], ["Максимум ОЗ", "Maximum HP"]] },
+    { "id": "temp-hp", "labels": { "ru": "ВРЕМЕННОЕ ОЗ", "en": "TEMP HP" }, "fields": [["Временное ОЗ", "Temporary HP"]] },
+    { "id": "hit-die", "labels": { "ru": "КОСТЬ ХИТОВ", "en": "HIT DIE" }, "fields": [["Кость Хитов", "Hit Die"]] },
+    { "id": "hp-lvl", "labels": { "ru": "УРОВЕНЬ ОЗ", "en": "HP LVL" }, "fields": [["Уровень ОЗ", "HP Level"]] },
+    { "id": "exhaustion", "labels": { "ru": "ИСТОЩЕНИЕ", "en": "EXHAUSTION" }, "fields": [["Истощение", "Exhaustion"], ["Шаг Истощения", "Exhaustion Step"]] },
+    { "id": "dr", "labels": { "ru": "СЗ", "en": "DR" }, "fields": [["СЗ", "DR"]] },
+    { "id": "speed", "labels": { "ru": "СКОРОСТЬ", "en": "SPEED" }, "fields": [["Скорость", "Speed"]] },
+    { "id": "initiative", "labels": { "ru": "ИНИЦИАТИВА", "en": "INITIATIVE" }, "fields": [["Инициатива", "Initiative"]] }
+  ],
+  "attributes": [
+    { "fields": ["Тело", "Body"], "labels": { "ru": "ТЕЛО", "en": "BODY" } },
+    { "fields": ["Разум", "Mind"], "labels": { "ru": "РАЗУМ", "en": "MIND" } },
+    { "fields": ["Воля", "Will"], "labels": { "ru": "ВОЛЯ", "en": "WILL" } },
+    { "fields": ["Ловкость", "Agility"], "labels": { "ru": "ЛОВКОСТЬ", "en": "AGILITY" } },
+    { "fields": ["Интуиция", "Intuition"], "labels": { "ru": "ИНТУИЦИЯ", "en": "INTUITION" } },
+    { "fields": ["Влияние", "Influence"], "labels": { "ru": "ВЛИЯНИЕ", "en": "INFLUENCE" } }
+  ]
+}

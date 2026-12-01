@@ -1,0 +1,95 @@
+title: Nimora
+root: ../..
+output: output/{title}-{lang}-{theme}
+defaultLanguage: ru
+defaultTheme: light
+page:
+  size: A4
+  margin: 16mm
+  fontSize: 12pt
+tocDepth: 3
+styles:
+  - tools/pdf/book.css
+  - tools/pdf/templates/nimora-cards.css
+cards:
+  exporter: tools/pdf/templates/nimora-cards.mjs
+  renderer: .obsidian/plugins/nimora-cards/card-renderer.cjs
+  schema: .obsidian/plugins/nimora-cards/card-schema.json
+  styles: .obsidian/plugins/nimora-cards/styles.css
+  fontFamily: Nimora Cards EB Garamond
+  width: 54mm
+fonts:
+  regular: .obsidian/themes/NimoraTheme/fonts/EBGaramond-Variable.ttf
+  italic: .obsidian/themes/NimoraTheme/fonts/EBGaramond-Italic-Variable.ttf
+codeFontFamily: JetBrains Mono
+themeSource: .obsidian/themes/NimoraTheme/theme.css
+themes:
+  light:
+    selector: .theme-light
+    colors:
+      paper: --background-primary
+      panel: --background-secondary
+      ink: --text-normal
+      muted: --text-muted
+      accent: --text-accent
+      stroke: --background-modifier-border
+      italic: --italic-color
+      code: --code-normal
+      code-background: --code-background
+  dark:
+    extends: light
+    selector: .theme-dark
+  bw:
+    extends: light
+    grayscale: true
+cover:
+  height: 258mm
+  images:
+    light: assets/nimora/light/Main Banner Light - no border.png
+    dark: assets/nimora/dark/Main Banner Dark - no border.png
+ornaments:
+  frames:
+    light: assets/nimora/light/background.svg
+    dark: assets/nimora/dark/background.svg
+  emblems:
+    light: assets/nimora/light/icon.svg
+    dark: assets/nimora/dark/icon.svg
+  borderSlice: 64
+  borderWidth: 12mm
+  inset: 2mm
+  backgroundSelector: svg > g > path:first-child
+languages:
+  ru:
+    subtitle: Правила
+    toc: Содержание
+    entry: ru/Правила.md
+    stripLeadingToc: true
+    stripFirstImage: true
+    appendices:
+      - path: ru/Примеры/Примеры.md
+        mode: cards
+        folder: ru/Примеры
+        base: ru/Примеры/База Данных.base
+        view: Nimora Cards
+        characterTypes: [персонаж]
+      - path: ru/Дополнения/Дополнения.md
+        mode: documents
+        folder: ru/Дополнения
+        startOnNewPage: true
+  en:
+    subtitle: Rules
+    toc: Contents
+    entry: en/Rules.md
+    stripLeadingToc: true
+    stripFirstImage: true
+    appendices:
+      - path: en/Examples/Examples.md
+        mode: cards
+        folder: en/Examples
+        base: en/Examples/Database.base
+        view: Nimora Cards
+        characterTypes: [character]
+      - path: en/Extensions/Extensions.md
+        mode: documents
+        folder: en/Extensions
+        startOnNewPage: true
