@@ -48,7 +48,7 @@ The values are recorded in the card's properties and calculated as follows:
 
 - [Psychometry](../Abilities/Psychometry.md) — *B*
 	- **Action**
-	- 1 **Exhaustion**
+	- **`1`** **Exhaustion**
 	- By touching an **item**, sees a brief image of one of the most emotionally intense events associated with it in the past day. This is a **fixed ability** with a set cost and time limit.
 - [Telekinesis](../Abilities/Telekinesis.md) — *B*\
   Moves nonliving **objects** with her mind. This is an **improvised ability**: the **Game Master** determines the cost, difficulty, and conditions of each use after hearing the proposal.

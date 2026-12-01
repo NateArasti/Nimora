@@ -50,11 +50,11 @@ The values are recorded in the card's properties and calculated as follows:
 
 - [Cover Ally](../Abilities/Cover%20Ally.md) — *B*
 	- **Reaction**
-	- 1 **Exhaustion**
+	- **`1`** **Exhaustion**
 	- Takes a visible *attack* aimed at an ally within 1 meter; decides before the hit roll
 - [Disarm](../Abilities/Disarm.md) — *C*
 	- **Action**
-	- 1 **Exhaustion**
+	- **`1`** **Exhaustion**
 	- On a hit, knocks a held **item** out of the target's hand instead of dealing *damage*
 
 A normal sword *attack* does not require **Exhaustion**. Weapon proficiency is described by a **trait**, while special techniques are **abilities**.

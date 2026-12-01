@@ -3,6 +3,7 @@ Type: item
 Rank: D
 tags:
   - equipment
+Large Card: false
 ---
 ![](../../../assets/game-icons.net/delapouite/sleeping-bag.svg)
 

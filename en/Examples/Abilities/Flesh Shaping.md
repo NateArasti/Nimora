@@ -5,6 +5,7 @@ Cost:
 Use:
 tags:
   - Improvised
+Large Card: false
 ---
 ![](../../../assets/game-icons.net/lorc/body-swapping.svg)
 

@@ -5,6 +5,7 @@ Cost: 1 Exhaustion
 Use: Action
 tags:
   - Fixed
+Large Card: false
 ---
 ![](../../../assets/game-icons.net/lorc/magnifying-glass.svg)
 

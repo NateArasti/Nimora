@@ -3,6 +3,7 @@ Type: item
 Rank: C
 tags:
   - equipment
+Large Card: false
 ---
 ![](../../../assets/game-icons.net/lorc/gas-mask.svg)
 

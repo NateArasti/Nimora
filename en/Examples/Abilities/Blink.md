@@ -5,6 +5,7 @@ Cost: 2 Exhaustion
 Use: Bonus Action
 tags:
   - Fixed
+Large Card: false
 ---
 ![](../../../assets/game-icons.net/lorc/teleport.svg)
 

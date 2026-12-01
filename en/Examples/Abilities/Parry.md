@@ -5,6 +5,7 @@ Cost: 2 Exhaustion
 Use: Reaction
 tags:
   - Fixed
+Large Card: false
 ---
 ![199](../../../assets/game-icons.net/andymeneely/riposte.svg)
 

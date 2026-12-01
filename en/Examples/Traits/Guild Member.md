@@ -3,6 +3,7 @@ Type: trait
 Rank: D
 tags:
   - feature
+Large Card: false
 ---
 ![](../../../assets/game-icons.net/lorc/anvil.svg)
 

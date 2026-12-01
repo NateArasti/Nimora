@@ -3,6 +3,7 @@ Type: trait
 Rank: C
 tags:
   - feature
+Large Card: false
 ---
 ![](../../../assets/game-icons.net/delapouite/night-vision.svg)
 

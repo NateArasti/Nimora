@@ -28,8 +28,9 @@ views:
         direction: DESC
       - property: file.name
         direction: ASC
-    cardSize: 200
+    cardSize: 240
     previewHeight: 230
     image: file.file
     tintImages: true
     nimoraCardsCollapsedGroups: []
+    largeCards: false

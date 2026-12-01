@@ -3,6 +3,7 @@ Type: trait
 Rank: B
 tags:
   - skill
+Large Card: false
 ---
 ![](../../../assets/game-icons.net/carl-olsen/spider-alt.svg)
 

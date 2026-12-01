@@ -3,6 +3,8 @@
     "aliases": "aliases",
     "cssclasses": "multitext",
     "tags": "tags",
-    "noTint": "checkbox"
+    "noTint": "checkbox",
+    "Большая карточка": "checkbox",
+    "Large Card": "checkbox"
   }
 }

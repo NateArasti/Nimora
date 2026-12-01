@@ -5,6 +5,7 @@ Cost: 2 Exhaustion
 Use: Action
 tags:
   - Fixed
+Large Card: false
 ---
 ![](../../../assets/game-icons.net/lorc/vine-whip.svg)
 

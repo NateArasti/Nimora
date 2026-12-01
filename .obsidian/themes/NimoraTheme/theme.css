@@ -417,6 +417,11 @@ body .markdown-source-view .cm-em {
   font-style: italic;
 }
 
+body.theme-light .markdown-rendered :is(em, i),
+body.theme-light .markdown-source-view .cm-em {
+  font-weight: 600;
+}
+
 body .HyperMD-quote .cm-quote.cm-strong,
 body .HyperMD-quote .cm-quote.cm-em {
   opacity: 1;

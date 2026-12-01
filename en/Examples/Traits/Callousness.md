@@ -3,6 +3,7 @@ Type: trait
 Rank: D
 tags:
   - flaw
+Large Card: false
 ---
 ![](../../../assets/game-icons.net/lorc/cold-heart.svg)
 

@@ -6,6 +6,7 @@ tags:
   - melee
   - one-handed
   - two-handed
+Large Card: false
 ---
 ![](../../../assets/game-icons.net/delapouite/bo.svg)
 

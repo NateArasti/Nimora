@@ -3,6 +3,7 @@ Type: item
 Rank: C
 tags:
   - consumable
+Large Card: false
 ---
 ![](../../../assets/game-icons.net/delapouite/remedy.svg)
 

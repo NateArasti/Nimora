@@ -3,6 +3,7 @@ Type: item
 Rank: B
 tags:
   - consumable
+Large Card: false
 ---
 ![](../../../assets/game-icons.net/delapouite/health-potion.svg)
 

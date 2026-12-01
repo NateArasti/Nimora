@@ -5,6 +5,7 @@ Cost: 1 Exhaustion
 Use: Reaction
 tags:
   - Fixed
+Large Card: false
 ---
 ![](../../../assets/game-icons.net/lorc/backup.svg)
 

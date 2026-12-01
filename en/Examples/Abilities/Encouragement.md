@@ -5,6 +5,7 @@ Cost: 1 Exhaustion
 Use: Bonus Action
 tags:
   - Fixed
+Large Card: false
 ---
 ![](../../../assets/game-icons.net/delapouite/inspiration.svg)
 

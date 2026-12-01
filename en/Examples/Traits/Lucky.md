@@ -3,6 +3,7 @@ Type: trait
 Rank: A
 tags:
   - feature
+Large Card: false
 ---
 ![](../../../assets/game-icons.net/lorc/clover.svg)
 

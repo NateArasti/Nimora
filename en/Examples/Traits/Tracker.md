@@ -3,6 +3,7 @@ Type: trait
 Rank: C
 tags:
   - skill
+Large Card: false
 ---
 ![](../../../assets/game-icons.net/delapouite/deer-track.svg)
 

@@ -4,6 +4,7 @@ Rank: D
 tags:
   - equipment
   - consumable
+Large Card: false
 ---
 ![](../../../assets/game-icons.net/delapouite/meal.svg)
 
