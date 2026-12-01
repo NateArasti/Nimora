@@ -1,0 +1,9 @@
+{
+  "id": "nimora-cards",
+  "name": "Nimora Cards",
+  "version": "0.2.0",
+  "minAppVersion": "1.10.0",
+  "description": "Bases cards with note previews, optional accent image tint, multiline tags, and collapsible groups.",
+  "author": "Arasti",
+  "isDesktopOnly": false
+}

@@ -1,7 +1,9 @@
-.obsidian/
 .trash/
-.agents/
-.codex/
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/workspaces.json
+.obsidian/cache/
+.obsidian/plugins/**/node_modules/
 
 # Local OS/editor noise
 .DS_Store
