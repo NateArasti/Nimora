@@ -1,0 +1,6 @@
+---
+import Rules from '../../../layouts/Rules.astro';
+export function getStaticPaths() { return ['ru', 'en'].map((locale) => ({ params: { locale } })); }
+const { locale } = Astro.params;
+---
+<Rules locale={locale} />

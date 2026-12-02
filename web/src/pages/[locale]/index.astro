@@ -1,0 +1,24 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import { href, base } from '../../lib/site.js';
+import { t } from '../../lib/i18n.js';
+import { icon } from '../../lib/icons.js';
+export function getStaticPaths() { return ['ru', 'en'].map((locale) => ({ params: { locale } })); }
+const { locale } = Astro.params;
+---
+<Shell locale={locale}>
+  <main id="main" class="home-page">
+    <div class="home-panel">
+      <h1 class="sr-only">Nimora</h1>
+      <div class="home-banner" aria-hidden="true">
+        <img class="identity-light" src={`${base}assets/nimora/light/Main%20Banner%20Light%20-%20no%20border.png`} alt="" width="2048" height="1024" />
+        <img class="identity-dark" src={`${base}assets/nimora/dark/Main%20Banner%20Dark%20-%20no%20border.png`} alt="" width="2048" height="1024" />
+      </div>
+      <p class="home-description">{t('description', locale)}</p>
+      <div class="home-actions">
+        <a class="button button-primary button-large" href={href(locale, 'rules')}><Fragment set:html={icon('book', base)} />{t('readRules', locale)}</a>
+        <a class="button button-outline button-large" href={href(locale, 'assets')}><Fragment set:html={icon('cards', base)} />{t('openAssets', locale)}</a>
+      </div>
+    </div>
+  </main>
+</Shell>

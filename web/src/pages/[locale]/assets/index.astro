@@ -1,0 +1,62 @@
+---
+import Shell from '../../../layouts/Shell.astro';
+import { base } from '../../../lib/site.js';
+import { t } from '../../../lib/i18n.js';
+import { icon } from '../../../lib/icons.js';
+export function getStaticPaths() { return ['ru', 'en'].map((locale) => ({ params: { locale } })); }
+const { locale } = Astro.params;
+---
+<Shell locale={locale} title={t('assets', locale)} active="assets">
+  <main id="main" class="assets-page" data-assets-app>
+    <header class="page-heading"><div class="page-title"><h1>{t('assets', locale)}</h1><button type="button" class="button button-quiet icon-button" data-action="assets-help" aria-label={t('assetsHelp',locale)} title={t('assetsHelp',locale)}><Fragment set:html={icon('info', base)} /></button></div>
+      <div class="view-tabs"><button data-view="library" aria-pressed="true"><Fragment set:html={icon('folder', base)} />{t('collections', locale)}</button><button data-view="print" aria-pressed="false"><Fragment set:html={icon('print', base)} />{t('print', locale)} <span class="count-badge" id="print-count">0</span></button></div>
+    </header>
+    <p id="asset-status" class="status-message" role="status" aria-live="polite"></p>
+    <section id="library-workspace" class="assets-layout">
+      <aside class="collection-sidebar"><h2>{t('collections', locale)}</h2><ul class="nav-list" id="collection-list"></ul><div class="sidebar-actions"><button class="button button-small" data-action="new-collection"><Fragment set:html={icon('plus', base)} />{t('newCollection', locale)}</button><button class="button button-small button-quiet" data-action="import"><Fragment set:html={icon('upload', base)} />{t('import', locale)}</button><input id="import-file" type="file" accept=".json,.nimora,application/json" hidden /></div><p class="local-note">{t('local', locale)}</p></aside>
+      <div class="library-main">
+        <header class="collection-heading" id="collection-heading" hidden>
+          <h2></h2>
+          <div class="collection-actions">
+            <button type="button" class="button button-small" data-action="new-card" data-custom-collection><Fragment set:html={icon('plus', base)} />{t('createCard', locale)}</button>
+            <button type="button" class="button button-quiet icon-button" data-action="rename-collection" data-custom-collection aria-label={t('rename', locale)} title={t('rename', locale)}><Fragment set:html={icon('edit', base)} /></button>
+            <button type="button" class="button button-quiet icon-button" data-action="delete-collection" data-custom-collection aria-label={t('delete', locale)} title={t('delete', locale)}><Fragment set:html={icon('trash', base)} /></button>
+            <button type="button" class="button button-quiet icon-button" data-action="export" aria-label={t('export', locale)} title={t('export', locale)}><Fragment set:html={icon('download', base)} /></button>
+          </div>
+        </header>
+        <div class="library-toolbar"><div class="search-field"><Fragment set:html={icon('search', base)} /><input id="asset-search" type="search" class="input" placeholder={t('search', locale)} aria-label={t('search', locale)} /></div><select class="select" id="type-filter" aria-label={t('type', locale)}>{['all','character','item','ability','trait'].map((type) => <option value={type}>{t(type, locale)}</option>)}</select></div>
+        <div id="library-content"><p class="empty-state">{t('loading', locale)}</p></div>
+      </div>
+    </section>
+    <section id="print-workspace" class="print-workspace" hidden>
+      <aside class="print-controls">
+        <div class="print-controls-content">
+          <section class="print-settings-section">
+            <h2>{t('printSettings', locale)}</h2>
+            <form id="print-settings" class="form-grid"></form>
+          </section>
+          <section class="print-set-section">
+            <header class="print-set-heading">
+              <h2>{t('printSet', locale)}</h2>
+              <button type="button" class="button button-quiet icon-button" data-action="clear-print" aria-label={t('clear', locale)} title={t('clear', locale)} disabled><Fragment set:html={icon('trash', base)} /></button>
+            </header>
+            <div class="print-selection" id="print-selection"></div>
+            <p class="setting-note" id="print-selection-empty">{t('printEmpty', locale)}</p>
+          </section>
+        </div>
+      </aside>
+      <div class="print-preview">
+        <header class="print-preview-heading">
+          <p class="print-summary" id="print-summary"><span>{t('sheetCount', locale)}: <strong id="sheet-count">0</strong></span><span>{t('pdfPages', locale)}: <strong id="pdf-page-count">0</strong></span></p>
+          <button type="button" class="button button-primary" id="download-pdf" data-action="download-pdf" disabled><Fragment set:html={icon('download', base)} />{t('pdf', locale)}</button>
+          <p id="pdf-status" role="status"></p>
+        </header>
+        <div id="print-pages"></div>
+      </div>
+    </section>
+    <noscript><p class="empty-state">{locale === 'ru' ? 'Для работы с коллекциями нужен JavaScript.' : 'JavaScript is required to manage collections.'}</p></noscript>
+  </main>
+  <dialog id="card-viewer" class="card-viewer"><div data-dialog-content></div></dialog>
+  {['card-editor','collection-dialog','print-card-dialog','assets-help'].map((id) => <dialog id={id} class="dialog"><div class:list={['dialog-panel', { 'editor-dialog': id === 'card-editor' }]} data-dialog-content></div></dialog>)}
+  <script src="../../../scripts/assets.js"></script>
+</Shell>

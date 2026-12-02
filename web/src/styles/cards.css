@@ -1,0 +1,42 @@
+@import "../../.generated/cards.css";
+
+.nimora-cards-card.game-card {
+  width: 100%; aspect-ratio: 252 / 352; font-family: 'EB Garamond', Georgia, serif;
+  --nimora-unit: calc(100cqw / var(--nimora-design-width));
+  text-align: left; cursor: inherit;
+}
+.nimora-cards-card.game-card.is-wide { width: 100%; aspect-ratio: 520 / 352; }
+.game-card .nimora-cards-face { height: 100%; border-width: calc(var(--frame) * var(--nimora-unit)); border-radius: calc(var(--corner) * var(--nimora-unit)); }
+
+.game-card .nimora-cards-description-content { font-size: calc(12 * var(--nimora-unit) * var(--text-scale) * var(--content-fit,1)); }
+.game-card .nimora-cards-description { pointer-events: auto; }
+.game-card:not(.is-wide) .nimora-cards-description { height: calc(var(--description-height) * var(--nimora-unit)); }
+.game-card .nimora-cards-content :is(h1,h2,h3,h4,h5,h6) { font-size: 1.1em; }
+.game-card .nimora-cards-content :is(th,td) { border: 1px solid var(--nimora-stroke); padding: .15em; }
+.game-card .nimora-cards-content table { width: 100%; border-collapse: collapse; }
+.game-card .nimora-cards-content a { color: inherit; text-decoration: none; }
+.game-card .nimora-cards-content blockquote { margin-inline: 0; padding-inline-start: .5em; border-inline-start: 2px solid var(--nimora-stroke); }
+.game-card .nimora-cards-content code { font: .85em ui-monospace,monospace; }
+
+.game-card { user-select: none; -webkit-user-select: none; }
+.game-card:not(.is-character).no-counter .nimora-cards-header { grid-template-areas: "rank title"; grid-template-columns: calc(var(--nimora-unit) * 32) minmax(0,1fr); }
+.game-card:not(.is-character).no-counter.no-rank .nimora-cards-header { grid-template-areas: "title"; grid-template-columns: minmax(0,1fr); }
+
+.game-card [contenteditable] { user-select: text; -webkit-user-select: text; cursor: text; min-width: 1ch; }
+.game-card [contenteditable]:is(:hover,:focus,:focus-visible) { outline: none; box-shadow: none; }
+.game-card .nimora-cards-body[contenteditable] { min-height: 3em; }
+.game-card [data-formula] { cursor: default; }
+.game-card .nimora-cards-counter { display: flex; align-items: center; justify-content: center; }
+.game-card .nimora-cards-field-value { gap: .15em; }
+.game-card.empty-description .nimora-cards-description-content { height: 100%; }
+.game-card.empty-description .nimora-cards-body[contenteditable] { min-height: 100%; }
+
+.game-card .card-text-field { display: block; width: 100%; min-height: 1em; line-height: inherit; text-align: center; white-space: nowrap; overflow: hidden; }
+.game-card .nimora-cards-header .card-text-field { height: 100%; align-content: center; }
+.game-card:not(.is-character) .nimora-cards-header .card-text-field[contenteditable] { font-size: calc(var(--nimora-unit) * 15); line-height: calc(var(--nimora-unit) * 28); }
+.game-card .nimora-cards-header .card-text-field[contenteditable] { padding: 0 calc(var(--nimora-unit) * 2); }
+.game-card .nimora-cards-description-content { max-height: 100%; }
+.game-card .nimora-cards-body:not([contenteditable]) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--description-lines,100); overflow: hidden; }
+.card-back { display: block; width: 100%; height: 100%; }
+
+.game-card [contenteditable] { pointer-events: auto; }

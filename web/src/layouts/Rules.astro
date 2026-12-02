@@ -1,0 +1,107 @@
+---
+import Shell from './Shell.astro';
+import { base, content, href } from '../lib/site.js';
+import { t } from '../lib/i18n.js';
+import { icon } from '../lib/icons.js';
+import { renderCard, defaultStyle, isLarge, escape } from '../lib/cards.js';
+import '../styles/cards.css';
+const { locale } = Astro.props;
+const book = content.locales[locale];
+const other = locale === 'ru' ? 'en' : 'ru';
+const { pages, catalog, exampleTypes, groups } = book;
+const chapters = pages.filter((page) => !page.assetId);
+const cardPages = new Map(pages.filter((page) => page.assetId).map((page) => [page.assetId, page]));
+const pageKey = (page) => page.anchor;
+const targetKey = (page) => groups[page.key] || page.anchor;
+const visibleHeadings = (page) => page.headings.filter(({ level }) => level > 1 && level <= 4);
+
+const readingViews = chapters.filter((page) => !groups[page.key]).map((page) => ({
+  key: page.anchor,
+  title: page.title,
+  html: `<article class="rule-text">${page.html.replace(/(?:\s*<hr\s*\/?>(?:\s|<!--.*?-->)*$)+/g, '')}</article>`,
+  headings: visibleHeadings(page),
+}));
+const cardViews = [];
+const cardsWithDescriptions = new Set();
+const exampleViews = exampleTypes.map((type) => {
+  const key = `examples_${type}`;
+  const title = t(type, locale);
+  const headings = [];
+  const entries = catalog.filter((card) => card.type === type).map((card) => {
+    const page = cardPages.get(card.id);
+    const cardAnchor = `${key}_card_${page.anchor.split('_').at(-1)}`;
+    const character = type === 'character';
+    const description = character
+      ? page.html.replace(/^<h1[^>]*>.*?<\/h1>/, '').replace(/<img\b[^>]*>/, '').replace(/<p>\s*<\/p>/g, '')
+      : '';
+    if (description) cardsWithDescriptions.add(page.anchor);
+    headings.push({ title: card.name, level: 2, id: cardAnchor });
+    cardViews.push({ key: page.anchor, title: page.title, parent: key, cardAnchor, cardName: card.name, headings: description ? visibleHeadings(page) : [] });
+    return `<div class="example-entry${isLarge(card) ? ' is-wide' : ''}${character ? ' character-example' : ''}" id="${cardAnchor}">
+      <div>${renderCard(card, { ...defaultStyle, tint: !card.noTint })}</div>
+      ${description ? `<article class="rule-text character-description">${description}</article>` : ''}
+    </div>`;
+  }).join('');
+  const html = `<article class="rule-text"><h1 id="${key}">${escape(title)}</h1></article><section class="rules-card-group"><div class="examples-grid">${entries}</div></section>`;
+  return { key, title, html, headings };
+});
+const appendixPosition = readingViews.findIndex((view) => view.key === 'extensions');
+readingViews.splice(appendixPosition < 0 ? readingViews.length : appendixPosition, 0, ...exampleViews);
+
+const views = [...readingViews, ...cardViews];
+const targets = Object.fromEntries(views.map(({ key }) => [key, key]));
+const anchorMap = { ...targets };
+for (const view of exampleViews) {
+  for (const heading of view.headings) targets[heading.id] = view.key;
+}
+const otherPages = new Map(content.locales[other].pages.map((page) => [page.key, page]));
+for (const page of pages) {
+  if (groups[page.key] || (page.assetId && !cardsWithDescriptions.has(page.anchor))) continue;
+  const counterpart = otherPages.get(page.key);
+  page.headings.forEach((heading, index) => {
+    targets[heading.id] = page.anchor;
+    if (counterpart?.headings[index]) anchorMap[heading.id] = counterpart.headings[index].id;
+  });
+}
+const first = readingViews[0];
+const primaryChapters = chapters.filter((page) => page.depth === 0 && !['examples', 'extensions'].includes(page.key));
+const appendices = chapters.filter((page) => ['examples', 'extensions'].includes(page.key));
+const childChapters = (group) => chapters.filter((page) => page.group === group && page.depth > 0);
+const readerData = { views: views.map(({ html, ...view }) => view), reading: readingViews.map((view) => view.key), targets, anchorMap, defaultKey: first.key, locale };
+---
+<Shell locale={locale} title={t('rules',locale)} active="rules" alternate={href(other,'rules')}>
+  <div class="rules-layout" data-rules-reader>
+    <nav class="rules-mobile-nav" aria-label={t('contents',locale)}>
+      <label class="field"><span><Fragment set:html={icon('book', base)} />{t('contents',locale)}</span><select class="select" data-rule-select>{readingViews.map((view)=><option value={view.key}>{view.title}</option>)}</select></label>
+      <label class="field"><span><Fragment set:html={icon('list', base)} />{t('onPage',locale)}</span><select class="select" data-local-select></select></label>
+    </nav>
+    <aside class="rules-sidebar">
+      <h2><span class="nimora-emblem" aria-hidden="true"></span>{t('contents',locale)}</h2>
+      <nav aria-label={t('contents',locale)}>
+        <ul class="nav-list rules-nav-list">
+          {primaryChapters.map((page) => <li>
+            <a href={`#${targetKey(page)}`} data-rule-nav={pageKey(page)} aria-current={page.key === first.key ? 'page' : undefined}>{page.title}</a>
+            {page.key === 'basic-rules' && <ul class="nav-list chapter-branch">
+              {childChapters(page.key).map((child) => <li><a href={`#${pageKey(child)}`} data-rule-nav={pageKey(child)}>{child.title}</a></li>)}
+            </ul>}
+            {page.key === 'appendices' && <ul class="nav-list chapter-branch">
+              {appendices.map((appendix) => <li>
+                <a href={`#${targetKey(appendix)}`} data-rule-nav={pageKey(appendix)}>{appendix.title}</a>
+                <ul class="nav-list chapter-branch">
+                  {appendix.key === 'examples'
+                    ? exampleViews.map((view) => <li><a href={`#${view.key}`} data-rule-nav={view.key}>{view.title}</a></li>)
+                    : childChapters(appendix.key).map((child) => <li><a href={`#${pageKey(child)}`} data-rule-nav={pageKey(child)}>{child.title}</a></li>)}
+                </ul>
+              </li>)}
+            </ul>}
+          </li>)}
+        </ul>
+      </nav>
+    </aside>
+    <main id="main" class="rule-main"><div data-rule-content set:html={first.html}/><nav class="chapter-pagination" aria-label={t('contents',locale)} data-rule-pagination></nav></main>
+    <aside class="page-toc" hidden><h2><Fragment set:html={icon('list', base)} />{t('onPage',locale)}</h2><nav aria-label={t('onPage',locale)} data-rule-toc></nav></aside>
+  </div>
+  {readingViews.map((view)=><template data-rule-view={view.key} set:html={view.html}/>)}
+  <script type="application/json" id="rules-data" set:html={JSON.stringify(readerData).replace(/</g,'\\u003c')}/>
+  <script src="../scripts/rules.js"/>
+</Shell>

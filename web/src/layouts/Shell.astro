@@ -1,0 +1,59 @@
+---
+import '../styles/app.css';
+import 'katex/dist/katex.min.css';
+import { base, content, href } from '../lib/site.js';
+import { t } from '../lib/i18n.js';
+import { icon } from '../lib/icons.js';
+const { locale = 'ru', title = 'Nimora', active = 'home', alternate } = Astro.props;
+const other = locale === 'ru' ? 'en' : 'ru';
+const alternateUrl = alternate || href(other, active === 'home' ? '' : active);
+const identity = ['light', 'dark'].flatMap((theme) => [
+  `--nimora-frame-${theme}:url("${base}assets/nimora/${theme}/background.svg")`,
+  `--nimora-emblem-${theme}:url("${base}assets/nimora/${theme}/icon.svg")`,
+  `--nimora-back-${theme}:url("${base}assets/nimora/${theme}/small_card_back_${theme}.svg")`,
+]).join(';');
+---
+<!doctype html>
+<html lang={locale} data-theme="nimora-light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={t('description', locale)} />
+    <meta name="theme-color" content="#432818" />
+    <link rel="icon" href={`${base}assets/nimora/dark/icon.svg`} type="image/svg+xml" />
+    <link rel="alternate" hreflang={other} href={new URL(alternateUrl, Astro.site)} />
+    <title>{title === 'Nimora' ? title : `${title} · Nimora`}</title>
+    <script is:inline>
+      (() => {
+        let theme;
+        try { theme = localStorage.getItem('nimora-theme'); } catch {}
+        const dark = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'nimora-dark' : 'nimora-light';
+      })();
+    </script>
+  </head>
+  <body data-locale={locale} data-base={base} style={identity}>
+    <a class="skip-link" href="#main">{locale === 'ru' ? 'К содержимому' : 'Skip to content'}</a>
+    <header class="site-header">
+      <a class="brand" href={href(locale)} aria-label="Nimora">
+        <img class="identity-light" src={`${base}assets/nimora/light/icon.svg`} alt="" width="36" height="36" />
+        <img class="identity-dark" src={`${base}assets/nimora/dark/icon.svg`} alt="" width="36" height="36" />
+        <span class="brand-caption"><span>Nimora</span><small class="release-version" aria-label={`${t('version', locale)} ${content.version}`}>v{content.version}</small></span>
+      </a>
+      <nav class="main-nav" aria-label={locale === 'ru' ? 'Разделы сайта' : 'Site navigation'}>
+        {['home', 'rules', 'assets'].map((section) => <a href={href(locale, section === 'home' ? '' : section)} aria-current={active === section ? 'page' : undefined}>{t(section, locale)}</a>)}
+      </nav>
+      <div class="header-tools">
+        <a class="release-link" href="https://github.com/NateArasti/Nimora/releases/latest" target="_blank" rel="noopener noreferrer"><Fragment set:html={icon('download', base)} />{t('download', locale)}</a>
+        <a class="language-link" href={alternateUrl} data-language={other} lang={other} aria-label={other === 'ru' ? 'Русский' : 'English'}>{other.toUpperCase()}</a>
+        <button type="button" class="theme-toggle" data-theme-toggle data-light-label={t('switchLight',locale)} data-dark-label={t('switchDark',locale)} aria-label={t('theme',locale)}>
+          <span class="theme-sun ui-icon" style={`--icon:url("${base}assets/web/sun-fill.svg")`} aria-hidden="true"></span>
+          <span class="theme-moon ui-icon" style={`--icon:url("${base}assets/web/moon-fill.svg")`} aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+    <slot />
+    <footer class="site-footer"><a class="source-link" href="https://github.com/NateArasti/Nimora" target="_blank" rel="noopener noreferrer"><span class="ui-icon" style={`--icon:url("${base}assets/web/github-svgrepo-com.svg")`} aria-hidden="true"></span>{t('source',locale)}</a><span class="footer-author">by <a href="https://natearasti.github.io/">NateArasti</a></span><a href="https://github.com/NateArasti/Nimora/blob/main/LICENSE.md">CC BY-SA 4.0</a></footer>
+    <script src="../scripts/shell.js"></script>
+  </body>
+</html>
