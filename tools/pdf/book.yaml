@@ -1,6 +1,7 @@
 title: Nimora
 root: ../..
-output: output/{title}-{lang}-{theme}
+versionFile: version.txt
+output: output/{title}-{version}-{lang}-{theme}
 defaultLanguage: ru
 defaultTheme: light
 page:

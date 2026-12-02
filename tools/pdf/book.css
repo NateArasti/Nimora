@@ -97,6 +97,7 @@ section.eqno { display: flex; align-items: center; justify-content: space-betwee
 }
 .cover img { width: 100%; }
 .cover p { font-size: 32pt; color: var(--book-accent); margin-top: 12mm; }
+.cover-version { display: block; font-size: 16pt; color: var(--book-muted); }
 .cover h1 { break-before: auto; }
 .toc { break-after: page; }
 .toc h1 { break-before: auto; margin-top: 0; }

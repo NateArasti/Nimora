@@ -35,7 +35,9 @@ npm run pdf -- --all --keep-html
 
 По умолчанию сохраняется только PDF. `--keep-html` дополнительно сохраняет HTML, а `--html-only` создаёт только HTML без PDF. Оба флага работают с `--all`.
 
-Результат обычного запуска: `tools/pdf/output/Nimora-ru-light.pdf`. Зависимости, конфигурация и файлы сборки находятся внутри `tools/pdf/`. Выходные файлы не добавляются в Git.
+Результат обычного запуска: `tools/pdf/output/Nimora-v0.3.0-ru-light.pdf` для версии `v0.3.0`. Версия для обложки и имени файла берётся из `versionFile` (путь к `version.txt` относительно `root`). Зависимости, конфигурация и файлы сборки находятся внутри `tools/pdf/`. Выходные файлы не добавляются в Git.
+
+Сборщик очищает `tools/pdf/output/` один раз за запуск перед записью первого файла в эту папку. При запуске с `--all` сохраняются все результаты текущей сборки. Если выходные файлы направлены в другую папку, очистка не выполняется.
 
 Из корня хранилища можно запускать `npm --prefix tools/pdf run pdf -- --lang ru --theme light`.
 
@@ -43,7 +45,7 @@ npm run pdf -- --all --keep-html
 
 ```sh
 npm run pdf -- --output output/rules.pdf
-npm run pdf -- --all --output "output/{title}-{lang}-{theme}.pdf"
+npm run pdf -- --all --output "output/{title}-{version}-{lang}-{theme}.pdf"
 npm run pdf -- --keep-html
 npm run pdf -- --html-only
 npm run pdf -- --config other-book.yaml
@@ -51,7 +53,7 @@ npm run pdf -- --browser msedge
 npm run pdf -- --help
 ```
 
-В `--output` поддерживаются подстановки `{title}`, `{lang}` и `{theme}`. При пакетной сборке пути результатов должны различаться.
+В `--output` поддерживаются подстановки `{title}`, `{version}`, `{lang}` и `{theme}`. При пакетной сборке пути результатов должны различаться.
 
 `--browser chrome` и `--browser msedge` используют установленный браузер вместо скачанного Chromium. В этом случае `pdf:setup` можно пропустить. Сохранённый HTML можно открыть в браузере для просмотра.
 

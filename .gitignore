@@ -15,3 +15,9 @@ desktop.ini
 *.temp
 *.bak
 ~$*
+
+web/node_modules/
+web/dist/
+web/.astro/
+web/public/
+web/.generated/
