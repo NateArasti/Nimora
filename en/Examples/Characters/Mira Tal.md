@@ -46,14 +46,14 @@ The values are recorded in the card's properties and calculated as follows:
 
 ## Abilities
 
-- [Psychometry](../Abilities/Psychometry.md) — *B*
+- [Psychometry](../Abilities/Psychometry.md) — *B*, fixed ability
 	- **Action**
-	- **`1`** **Exhaustion**
-	- By touching an **item**, sees a brief image of one of the most emotionally intense events associated with it in the past day. This is a **fixed ability** with a set cost and time limit.
-- [Telekinesis](../Abilities/Telekinesis.md) — *B*\
-  Moves nonliving **objects** with her mind. This is an **improvised ability**: the **Game Master** determines the cost, difficulty, and conditions of each use after hearing the proposal.
-
-For example, Mira could try to retrieve a key from behind bars or hold up a falling beam. These tasks require different amounts of effort, so the ability's overall **rank** does not imply a fixed cost. **Psychometry** does not provide a complete account of the past either: the image still needs to be interpreted and compared with other information.
+	- Base cost is **`1`** **Exhaustion**.
+	- By touching an **item**, Mira sees a brief image of the most emotionally intense event associated with it in the past day. She still has to interpret what she sees.
+- **Telekinesis** — *B*, improvised ability\
+  Moves nonliving **objects** with her mind. If Mira wants to hold up a falling beam, for example, she describes the intended effect and declares how much **Exhaustion** she will spend. The **Game Master** sets the conditions, base cost, and improvisation penalty. Any excess **Exhaustion** goes toward enhancement.
+	- **Pull Object** — *B*, a learned form of Telekinesis (fixed ability).\
+	  As an **action** costing 1 **Exhaustion**, Mira pulls a visible object no larger than her palm into a free hand from up to 5 meters away. The object must be lying loose, with enough room to pass along the way. She can retrieve a key from behind bars this way if it fits between them. The technique carries no improvisation penalty.
 
 ## Equipment
 

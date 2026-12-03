@@ -94,7 +94,7 @@ async function renderBookHtml({ config, root, version, locale, language, theme, 
       html += await cardAdapter.renderCards({ root, config, book, entries, appendix, level, language });
     } else if (appendix.mode === 'documents') {
       const index = await note(file);
-      html += await book.render(index, stripNavigation(index), { shift: level });
+      html += await book.render(index, stripNavigation(index), { shift: level, toc: false });
       const byPath = new Map(entries.map((entry) => [entry.path, entry]));
       const linked = indexLinks(index).filter((link) => byPath.has(link.path));
       const known = new Set();
@@ -104,9 +104,10 @@ async function renderBookHtml({ config, root, version, locale, language, theme, 
         if (known.has(link.path)) continue;
         known.add(link.path);
         const source = byPath.get(link.path);
+        const title = link.title.replace(/^\d+\.\s+/, '');
         html += `<section class="supplement" id="${documentId(source.path)}">`;
-        html += book.heading(Math.min(6, level + 1), link.title, `${documentId(source.path)}-title`);
-        html += await book.render(source, prepareTokens(source), { shift: level + 1 });
+        html += book.heading(Math.min(6, level + 1), title, `${documentId(source.path)}-title`);
+        html += await book.render(source, prepareTokens(source), { shift: level + 1, toc: false });
         html += '</section>';
       }
     } else throw new Error(`Unsupported appendix mode: ${appendix.mode}`);
