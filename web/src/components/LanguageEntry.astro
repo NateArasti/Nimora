@@ -7,7 +7,7 @@ const destination = section ? `${section}/` : '';
 <html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Nimora</title>
 <link rel="icon" href={`${base}assets/nimora/dark/icon.svg`} type="image/svg+xml" />
 <style>body{background:#e1d1b5;color:#432818;font:1.25rem Georgia,serif;display:grid;place-content:center;min-height:90vh;text-align:center}a{color:#6f1d1b;margin:1rem}@media(prefers-color-scheme:dark){body{background:#38271d;color:#ece3d3}a{color:#bb9457}}</style>
-</head><body><main><h1>Nimora</h1><nav><a href={`${base}ru/${destination}`} lang="ru">Русский</a><a href={`${base}en/${destination}`} lang="en">English</a></nav></main>
+</head><body><noscript><main><h1>Nimora</h1><nav><a href={`${base}ru/${destination}`} lang="ru">Русский</a><a href={`${base}en/${destination}`} lang="en">English</a></nav></main></noscript>
 <script is:inline define:vars={{ base, destination }}>
   let saved;
   try { saved = localStorage.getItem('nimora-language'); } catch {}

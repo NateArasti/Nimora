@@ -85,10 +85,6 @@ const readerData = { views: views.map(({ html, ...view }) => view), reading: rea
 ---
 <Shell locale={locale} title={t('rules',locale)} active="rules" alternate={href(other,'rules')}>
   <div class="rules-layout" data-rules-reader>
-    <nav class="rules-mobile-nav" aria-label={t('contents',locale)}>
-      <label class="field"><span><Fragment set:html={icon('book', base)} />{t('contents',locale)}</span><select class="select" data-rule-select>{readingViews.map((view)=><option value={view.key}>{view.title}</option>)}</select></label>
-      <label class="field"><span><Fragment set:html={icon('list', base)} />{t('onPage',locale)}</span><select class="select" data-local-select></select></label>
-    </nav>
     <aside class="rules-sidebar">
       <h2><span class="nimora-emblem" aria-hidden="true"></span>{t('contents',locale)}</h2>
       <nav aria-label={t('contents',locale)}>
@@ -112,7 +108,14 @@ const readerData = { views: views.map(({ html, ...view }) => view), reading: rea
         </ul>
       </nav>
     </aside>
-    <main id="main" class="rule-main"><div data-rule-content set:html={first.html}/><nav class="chapter-pagination" aria-label={t('contents',locale)} data-rule-pagination></nav></main>
+    <main id="main" class="rule-main">
+      <nav class="rules-mobile-nav" aria-label={t('contents',locale)}>
+        <label class="field"><span><Fragment set:html={icon('book', base)} />{t('contents',locale)}</span><select class="select" data-rule-select>{readingViews.map((view)=><option value={view.key}>{view.title}</option>)}</select></label>
+        <label class="field"><span><Fragment set:html={icon('list', base)} />{t('onPage',locale)}</span><select class="select" data-local-select></select></label>
+      </nav>
+      <div data-rule-content set:html={first.html}/>
+      <nav class="chapter-pagination" aria-label={t('contents',locale)} data-rule-pagination></nav>
+    </main>
     <aside class="page-toc" hidden><h2><Fragment set:html={icon('list', base)} />{t('onPage',locale)}</h2><nav aria-label={t('onPage',locale)} data-rule-toc></nav></aside>
   </div>
   {readingViews.map((view)=><template data-rule-view={view.key} set:html={view.html}/>)}
