@@ -8,7 +8,7 @@
 .nimora-cards-card.game-card.is-wide { width: 100%; aspect-ratio: 520 / 352; }
 .game-card .nimora-cards-face { height: 100%; border-width: calc(var(--frame) * var(--nimora-unit)); border-radius: calc(var(--corner) * var(--nimora-unit)); }
 
-.game-card .nimora-cards-description-content { font-size: calc(12 * var(--nimora-unit) * var(--text-scale) * var(--content-fit,1)); }
+.game-card .nimora-cards-description-content { font-size: calc(12 * var(--nimora-unit) * var(--content-fit,1)); }
 .game-card .nimora-cards-description { pointer-events: auto; }
 .game-card:not(.is-wide) .nimora-cards-description { height: calc(var(--description-height) * var(--nimora-unit)); }
 .game-card .nimora-cards-content :is(h1,h2,h3,h4,h5,h6) { font-size: 1.1em; }
@@ -38,5 +38,7 @@
 .game-card .nimora-cards-description-content { max-height: 100%; }
 .game-card .nimora-cards-body:not([contenteditable]) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--description-lines,100); overflow: hidden; }
 .card-back { display: block; width: 100%; height: 100%; }
+.card-artwork { font-family: 'EB Garamond', Georgia, serif; }
+.card-artwork svg { display: block; width: 100%; height: auto; }
 
 .game-card [contenteditable] { pointer-events: auto; }

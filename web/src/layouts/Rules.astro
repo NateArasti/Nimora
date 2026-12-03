@@ -8,9 +8,14 @@ import '../styles/cards.css';
 const { locale } = Astro.props;
 const book = content.locales[locale];
 const other = locale === 'ru' ? 'en' : 'ru';
-const { pages, catalog, exampleTypes, groups } = book;
+const otherBook = content.locales[other];
+const { pages, catalog, exampleTypes, exampleAnchors, groups } = book;
 const chapters = pages.filter((page) => !page.assetId);
 const cardPages = new Map(pages.filter((page) => page.assetId).map((page) => [page.assetId, page]));
+const otherPages = new Map(otherBook.pages.map((page) => [page.key, page]));
+const aliases = {};
+const anchorMap = {};
+const addAlias = (oldAnchor, anchor) => { if (oldAnchor !== anchor) aliases[oldAnchor] = anchor; };
 const pageKey = (page) => page.anchor;
 const targetKey = (page) => groups[page.key] || page.anchor;
 const visibleHeadings = (page) => page.headings.filter(({ level }) => level > 1 && level <= 4);
@@ -24,12 +29,19 @@ const readingViews = chapters.filter((page) => !groups[page.key]).map((page) => 
 const cardViews = [];
 const cardsWithDescriptions = new Set();
 const exampleViews = exampleTypes.map((type) => {
-  const key = `examples_${type}`;
+  const key = exampleAnchors[type];
+  const otherKey = otherBook.exampleAnchors[type];
+  addAlias(`examples_${type}`, key);
+  anchorMap[key] = otherKey;
   const title = t(type, locale);
   const headings = [];
   const entries = catalog.filter((card) => card.type === type).map((card) => {
     const page = cardPages.get(card.id);
-    const cardAnchor = `${key}_card_${page.anchor.split('_').at(-1)}`;
+    const counterpart = otherPages.get(page.key);
+    const cardAnchor = `${key}_${locale === 'ru' ? 'карточка' : 'card'}_${page.anchor.split('_').at(-1)}`;
+    addAlias(`examples_${type}_card_${page.legacyAnchor.split('_').at(-1)}`, cardAnchor);
+    anchorMap[cardAnchor] = counterpart ? `${otherKey}_${other === 'ru' ? 'карточка' : 'card'}_${counterpart.anchor.split('_').at(-1)}` : otherKey;
+    anchorMap[page.anchor] = counterpart?.anchor || otherKey;
     const character = type === 'character';
     const description = character
       ? page.html.replace(/^<h1[^>]*>.*?<\/h1>/, '').replace(/<img\b[^>]*>/, '').replace(/<p>\s*<\/p>/g, '')
@@ -45,29 +57,31 @@ const exampleViews = exampleTypes.map((type) => {
   const html = `<article class="rule-text"><h1 id="${key}">${escape(title)}</h1></article><section class="rules-card-group"><div class="examples-grid">${entries}</div></section>`;
   return { key, title, html, headings };
 });
-const appendixPosition = readingViews.findIndex((view) => view.key === 'extensions');
+const appendixPosition = readingViews.findIndex((view) => view.key === book.anchors.extensions);
 readingViews.splice(appendixPosition < 0 ? readingViews.length : appendixPosition, 0, ...exampleViews);
 
 const views = [...readingViews, ...cardViews];
 const targets = Object.fromEntries(views.map(({ key }) => [key, key]));
-const anchorMap = { ...targets };
 for (const view of exampleViews) {
   for (const heading of view.headings) targets[heading.id] = view.key;
 }
-const otherPages = new Map(content.locales[other].pages.map((page) => [page.key, page]));
 for (const page of pages) {
-  if (groups[page.key] || (page.assetId && !cardsWithDescriptions.has(page.anchor))) continue;
+  addAlias(page.legacyAnchor, targetKey(page));
+  addAlias(page.anchor, targetKey(page));
   const counterpart = otherPages.get(page.key);
+  if (groups[page.key] || (page.assetId && !cardsWithDescriptions.has(page.anchor))) continue;
   page.headings.forEach((heading, index) => {
     targets[heading.id] = page.anchor;
+    addAlias(heading.legacyId, heading.id);
     if (counterpart?.headings[index]) anchorMap[heading.id] = counterpart.headings[index].id;
   });
+  if (counterpart) anchorMap[page.anchor] = counterpart.anchor;
 }
 const first = readingViews[0];
 const primaryChapters = chapters.filter((page) => page.depth === 0 && !['examples', 'extensions'].includes(page.key));
 const appendices = chapters.filter((page) => ['examples', 'extensions'].includes(page.key));
 const childChapters = (group) => chapters.filter((page) => page.group === group && page.depth > 0);
-const readerData = { views: views.map(({ html, ...view }) => view), reading: readingViews.map((view) => view.key), targets, anchorMap, defaultKey: first.key, locale };
+const readerData = { views: views.map(({ html, ...view }) => view), reading: readingViews.map((view) => view.key), targets, aliases, anchorMap, defaultKey: first.key, locale };
 ---
 <Shell locale={locale} title={t('rules',locale)} active="rules" alternate={href(other,'rules')}>
   <div class="rules-layout" data-rules-reader>
@@ -80,7 +94,7 @@ const readerData = { views: views.map(({ html, ...view }) => view), reading: rea
       <nav aria-label={t('contents',locale)}>
         <ul class="nav-list rules-nav-list">
           {primaryChapters.map((page) => <li>
-            <a href={`#${targetKey(page)}`} data-rule-nav={pageKey(page)} aria-current={page.key === first.key ? 'page' : undefined}>{page.title}</a>
+            <a href={`#${targetKey(page)}`} data-rule-nav={pageKey(page)} aria-current={page.anchor === first.key ? 'page' : undefined}>{page.title}</a>
             {page.key === 'basic-rules' && <ul class="nav-list chapter-branch">
               {childChapters(page.key).map((child) => <li><a href={`#${pageKey(child)}`} data-rule-nav={pageKey(child)}>{child.title}</a></li>)}
             </ul>}

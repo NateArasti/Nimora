@@ -13,11 +13,11 @@ const messages = {
   collections: ['Коллекции', 'Collections'], standard: ['Стандартная', 'Standard'], official: ['Карточки Nimora', 'Nimora cards'],
   custom: ['Пользовательская', 'Custom'], newCollection: ['Новая коллекция', 'New collection'], import: ['Импортировать', 'Import'], export: ['Экспортировать', 'Export'],
   rename: ['Переименовать', 'Rename'], delete: ['Удалить', 'Delete'], createCard: ['Создать карточку', 'Create a card'],
-  all: ['Все типы', 'All types'], character: ['Персонажи', 'Characters'], item: ['Предметы', 'Items'], ability: ['Способности', 'Abilities'], trait: ['Черты', 'Traits'],
+  all: ['Все типы', 'All types'], character: ['Персонажи', 'Characters'], item: ['Предметы', 'Items'], ability: ['Способности', 'Abilities'], trait: ['Черты', 'Traits'], utility: ['Служебные', 'Utility'],
   search: ['Поиск по названию', 'Search by name'], empty: ['Здесь пока нет карточек.', 'No cards here yet.'], noResults: ['Ничего не найдено.', 'No matching cards.'],
   assetsHelp: ['Как работать с ассетами', 'How to use assets'],
-  assetsIntro: ['Ассеты — карточки персонажей, предметов, способностей и черт. Из них можно собрать собственную распечатку.', 'Assets are cards for characters, items, abilities, and traits. Combine them into your own printable set.'],
-  helpCollections: ['Стандартная коллекция содержит примеры из правил. Создайте свою коллекцию, добавьте карточки или скопируйте готовые. Коллекции можно экспортировать и импортировать.', 'The standard collection contains examples from the rules. Create your own collection, add cards, or copy existing ones. Collections can be exported and imported.'],
+  assetsIntro: ['Соберите набор для печати из карточек персонажей, предметов, способностей, черт и служебных карточек.', 'Build a printable set of character, item, ability, trait, and utility cards.'],
+  helpCollections: ['В стандартной коллекции есть примеры из правил и служебные карточки. Создавайте свои карточки или копируйте примеры. Коллекции можно экспортировать и импортировать.', 'The standard collection includes examples from the rules and utility cards. Create your own cards or copy examples. Collections can be exported and imported.'],
   helpEditing: ['Нажмите «Редактировать», затем меняйте текст прямо в карточке. Показ ранга, количества и описания задаётся отдельно: пустое поле можно оставить для записей от руки. Карточки остаются в порядке добавления.', 'Choose Edit, then change the text directly on the card. Rank, quantity, and description visibility are separate settings: leave a blank area for handwritten notes. Cards stay in the order you add them.'],
   helpPrinting: ['Добавьте нужные карточки в печать и укажите число экземпляров. Общие настройки оформления применяются ко всему набору; отдельные значения можно изменить у каждой карточки.', 'Add cards to the print set and choose the number of copies. Appearance defaults apply to the whole set; each card can override individual values.'],
   helpDuplex: ['В разделе «Печать» выберите бумагу и включите обороты, если они нужны. Выберите край переворота и скачайте PDF. Листы с лицевыми сторонами и оборотами чередуются; печатайте в масштабе 100%, с выбранным краем переворота.', 'In Print, choose the paper and enable backs if needed. Choose the flip edge and download the PDF. Front and back sheets alternate; print at 100% scale using the selected flip edge.'],
@@ -55,18 +55,19 @@ const messages = {
   duplex: ['Переворот листа', 'Flip on'], longEdge: ['По длинному краю', 'Long edge'], shortEdge: ['По короткому краю', 'Short edge'],
   offsetX: ['Сдвиг по X, мм', 'Back offset X, mm'], offsetY: ['Сдвиг по Y, мм', 'Back offset Y, mm'],
   crop: ['Метки реза', 'Crop marks'], monochrome: ['Чёрно-белая печать', 'Black and white'], rotate: ['Разрешить поворот карточек', 'Allow card rotation'],
-  cardTheme: ['Оформление карточек', 'Card appearance'], width: ['Ширина, мм', 'Width, mm'], fontScale: ['Масштаб текста', 'Text scale'],
+  cardTheme: ['Оформление карточек', 'Card appearance'], width: ['Ширина, мм', 'Width, mm'],
   descriptionHeight: ['Высота описания', 'Description height'], autoHeight: ['Автоматическая высота', 'Automatic height'],
   radius: ['Скругление углов, мм', 'Corner radius, mm'], frame: ['Толщина рамки, мм', 'Border width, mm'],
   defaultSize: ['Размер по карточке', 'Use each card’s size'], small: ['Маленькая', 'Small'], big: ['Большая', 'Large'], size: ['Размер', 'Size'],
   generating: ['Подготовка PDF…', 'Preparing PDF…'], imported: ['Коллекция импортирована', 'Collection imported'], saved: ['Сохранено', 'Saved'],
   invalidImport: ['Не удалось прочитать коллекцию Nimora.', 'Could not read this Nimora collection.'],
   tooLarge: ['Карточка не помещается на лист. Измените размер карточки, бумагу или поля.', 'A card does not fit on the page. Change its size, paper, or margins.'],
-  overflow: ['Текст не помещается. Увеличьте карточку или уменьшите масштаб текста.', 'Text does not fit. Use a larger card or reduce the text scale.'],
+  overflow: ['Текст не помещается. Сократите текст или выберите большой формат карточки.', 'Text does not fit. Shorten the text or choose the large card format.'],
   pdfError: ['Не удалось создать PDF.', 'Could not create the PDF.'],
   quantity: ['Количество', 'Quantity'], preview: ['Предпросмотр', 'Preview'], source: ['Исходный код', 'Source'],
   standardHint: ['Стандартная коллекция доступна только для чтения. Скопируйте карточку в свою коллекцию, чтобы изменить её.', 'The standard collection is read-only. Copy a card to your collection to edit it.'],
 };
 
 export const t = (key, locale = 'ru') => messages[key]?.[locale === 'en' ? 1 : 0] || key;
-export const types = ['character', 'item', 'ability', 'trait'];
+export const customTypes = ['character', 'item', 'ability', 'trait'];
+export const types = ['utility', ...customTypes];

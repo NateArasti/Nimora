@@ -1,5 +1,5 @@
 import '../styles/cards.css';
-import { t as translate, types } from '../lib/i18n.js';
+import { t as translate, types, customTypes } from '../lib/i18n.js';
 import { renderCard, defaultStyle, dimensions, isLarge, fitCards, renderBack, escape, prepareCustomCard, cardSchema, cardElements } from '../lib/cards.js';
 import { openStorage, getCollections, putCollection, removeCollection, getSetting, putSetting, downloadFile, fileDataUrl, portableImage } from '../lib/storage.js';
 import { editableMarkdown } from '../lib/editable.js';
@@ -11,6 +11,7 @@ const base = document.body.dataset.base;
 const t = (key) => translate(key, locale);
 const app = document.querySelector('[data-assets-app]');
 const $ = (selector, root = document) => root.querySelector(selector);
+const typeFilter = $('#type-filter');
 const printForm = $('#print-settings');
 const id = () => crypto.randomUUID();
 const dialogs = Object.fromEntries(['card-viewer','card-editor','collection-dialog','print-card-dialog','assets-help'].map((name) => [name, $(`#${name}`)]));
@@ -28,9 +29,9 @@ let printControlsScroll = 0;
 const tabKey = () => view === 'library' ? `library:${selectedId}` : view;
 const restoreTabScroll = () => requestAnimationFrame(() => scrollTo({top:tabScroll.get(tabKey())||0,behavior:'instant'}));
 const appearance = () => ({ ...defaultStyle, ...printSettings.appearance });
-const effectiveStyle = (current, card) => ({ ...defaultStyle, tint: current?.id === 'standard' && !card.noTint });
+const effectiveStyle = (current, card) => ({ ...defaultStyle, tint: current?.id === 'standard' && card.type !== 'utility' && !card.noTint });
 const printStyle = (entry) => ({ ...appearance(), ...entry.appearance });
-const entryDefaults = (collectionId,card) => collectionId === 'standard' ? {tint:!card.noTint} : {};
+const entryDefaults = (collectionId,card) => collectionId === 'standard' && card.type !== 'utility' ? {tint:!card.noTint} : {};
 function collectionCard(card) {
   const {style,tags,...content}=card;
   return prepareCustomCard({...content,elements:cardElements(card),descriptionHeight:Number(card.descriptionHeight??style?.descriptionHeight??0),noTint:true});
@@ -91,10 +92,13 @@ function renderCollections() {
 function renderLibrary() {
   const current = collection();
   if (!current) return;
+  const custom = current.id !== 'standard';
+  typeFilter.querySelector('[value=utility]').hidden = custom;
+  if (custom && filter === 'utility') typeFilter.value = filter = 'all';
   renderCollections();
   const heading = $('#collection-heading');
   $('h2', heading).textContent = current.name;
-  for (const button of heading.querySelectorAll('[data-custom-collection]')) button.hidden = current.id === 'standard';
+  for (const button of heading.querySelectorAll('[data-custom-collection]')) button.hidden = !custom;
   heading.hidden = false;
   renderLibraryCards();
 }
@@ -123,7 +127,7 @@ function renderLibraryCards() {
         <button class="asset-open" data-open="${cardId}" aria-label="${t('view')}: ${cardName}">${renderCard(card, style)}</button>
         <div class="asset-actions">
           <button class="button button-small" data-add="${cardId}">${icon('plus', base)}<span>${t('add')}</span> <span class="count-badge" data-card-count hidden></span></button>
-          <button class="button button-small" ${readOnly ? 'data-copy' : 'data-edit'}="${cardId}">${icon(readOnly ? 'copy' : 'edit', base)}<span>${t(readOnly ? 'copyShort' : 'edit')}</span></button>
+          ${card.type === 'utility' ? '' : `<button class="button button-small" ${readOnly ? 'data-copy' : 'data-edit'}="${cardId}">${icon(readOnly ? 'copy' : 'edit', base)}<span>${t(readOnly ? 'copyShort' : 'edit')}</span></button>`}
         </div>
       </div>`;
     }).join('')}</div></section>`;
@@ -157,6 +161,8 @@ function collectionDialog(action, cardId) {
   const current = collection();
   let form;
   if (action === 'copy') {
+    const card = current.cards.find((card) => card.id === cardId);
+    if (!customTypes.includes(card?.type)) return;
     form = `<label class="field"><span>${t('copyTarget')}</span><select class="select" name="target">${collections.map((c) => option(c.id,c.name,collections[0]?.id)).join('')}<option value="new">${t('newCollection')}</option></select></label>${field(t('collectionName'),'name',t('newCollection'))}`;
   } else form = field(t('collectionName'),'name',action === 'rename' ? current.name : '');
   if (action === 'copy' && !collections.length) form = `<input type="hidden" name="target" value="new">${field(t('collectionName'),'name',t('newCollection'))}`;
@@ -174,7 +180,7 @@ function viewer(cardId) {
   if (!card) return;
   const style = effectiveStyle(current, card), large = isLarge(card);
   let dragging = null, rotationX = 0, rotationY = 0;
-  const dialog = showDialog('card-viewer', `<button class="viewer-close" data-action="close-dialog" aria-label="${t('close')}">×</button><div class="card-stage"><div class="card-interaction${large ? ' is-wide' : ''}" tabindex="0" role="button" aria-label="${escape(card.name)}" aria-describedby="viewer-hint"><div class="card-rotor"><div class="card-side card-obverse">${renderCard(card, style)}</div><div class="card-side card-reverse">${renderBack(large,style)}</div></div></div></div><p class="viewer-hint" id="viewer-hint">${t('viewerHint')}</p>`);
+  const dialog = showDialog('card-viewer', `<button class="viewer-close" data-action="close-dialog" aria-label="${t('close')}">×</button><div class="card-stage"><div class="card-interaction${large ? ' is-wide' : ''}" tabindex="0" role="button" aria-label="${escape(card.name)}" aria-describedby="viewer-hint"><div class="card-rotor"><div class="card-side card-obverse">${renderCard(card, style)}</div><div class="card-side card-reverse">${renderBack(card,style)}</div></div></div></div><p class="viewer-hint" id="viewer-hint">${t('viewerHint')}</p>`);
   dialog.setAttribute('aria-label',card.name||t('newCard'));
   const rotor = $('.card-rotor', dialog), interaction = $('.card-interaction',dialog);
   const rotate = () => { rotor.style.transform = `rotateX(${rotationX}deg) rotateY(${rotationY}deg)`; };
@@ -222,15 +228,14 @@ dialogs['card-viewer'].addEventListener('click', (event) => {
   if (!event.target.closest('.card-interaction,.viewer-close')) dialogs['card-viewer'].close();
 });
 
-function appearanceControls(style) {
+function appearanceControls(style, card) {
   return [
     ['scale',field(t('uniformScale'),'scale',style.scale,{type:'number',min:.25,max:3,step:.05})],
     ['backTheme',select(t('backTheme'),'backTheme',[['light',t('light')],['dark',t('dark')]],style.backTheme)],
-    ['fontScale',field(t('fontScale'),'fontScale',style.fontScale,{type:'number',min:.6,max:1.5,step:.05})],
     ['radius',field(t('radius'),'radius',style.radius,{type:'number',min:0,max:5,step:.25})],
     ['frame',field(t('frame'),'frame',style.frame,{type:'number',min:0,max:2,step:.05})],
     ['tint',check(t('tint'),'tint',style.tint)],
-  ];
+  ].filter(([key]) => key !== 'backTheme' || !card?.backSvg);
 }
 function descriptionHeightControls(card) {
   return `<div class="description-height-field" id="description-size"${cardElements(card).showDescription?'':' hidden'}>${check(t('autoHeight'),'descriptionAuto',!card.descriptionHeight,true)}${field(t('descriptionHeight'),'descriptionHeight',card.descriptionHeight||90,{type:'range',min:60,max:170,step:1})}<output>${card.descriptionHeight||t('autoHeight')}</output></div>`;
@@ -245,8 +250,8 @@ function visibilityFields(card) {
   const elements=cardElements(card);
   return (card.type==='character'?[]:['showRank','showCount','showDescription']).map((key)=>check(t(key),`element:${key}`,elements[key],true)).join('');
 }
-function overrideFields(style, overrides = {}) {
-  return appearanceControls(style).map(([key,html]) => {
+function overrideFields(style, overrides, card) {
+  return appearanceControls(style, card).map(([key,html]) => {
     const own = Object.hasOwn(overrides,key);
     return `<div class="override-row">${check(t('customValue'),`override:${key}`,own)}<div>${html.replace(/<(input|select)\b/g,`<$1${own ? '' : ' disabled'}`)}</div></div>`;
   }).join('');
@@ -254,7 +259,7 @@ function overrideFields(style, overrides = {}) {
 function renderEditor() {
   const current = allCollections().find((c) => c.id === editorCollection);
   const style = effectiveStyle(current,draft);
-  const dialog = showDialog('card-editor', `${heading(t('editCard'))}<form id="card-form"><p class="editor-hint">${t('inlineHint')}</p><div class="editor-layout"><div class="editor-canvas"><div id="draft-preview"></div></div><aside class="editor-settings">${select(t('type'),'type',types.map((type)=>[type,t(type)]),draft.type)}${draft.type!=='character'?select(t('size'),'format',[['small',t('small')],['big',t('big')]],draft.large?'big':'small'):''}${draft.type!=='character'?`<section class="settings-section"><h3>${t('visibility')}</h3>${visibilityFields(draft)}</section>`:''}${draft.type!=='character'&&!isLarge(draft)?descriptionHeightControls(draft):''}<section class="settings-section image-settings"><h3>${t('image')}</h3><input type="file" id="card-image" accept="image/png,image/jpeg,image/webp,image/gif" class="input input-sm" aria-label="${t('image')}"><button type="button" class="button button-small" data-action="remove-image">${t('removeImage')}</button><div class="form-grid"><label class="field"><span>X · %</span><input class="range" type="range" name="imageX" min="0" max="100" value="${draft.imageX??50}"></label><label class="field"><span>Y · %</span><input class="range" type="range" name="imageY" min="0" max="100" value="${draft.imageY??50}"></label></div></section></aside></div><p class="status-message error-message" id="editor-error" role="status"></p><div class="editor-actions">${current.cards.some((c)=>c.id===draft.id)?`<button type="button" class="button button-danger" data-action="delete-card">${t('delete')}</button>`:''}<button type="button" class="button" data-action="close-dialog">${t('cancel')}</button><button type="submit" class="button button-primary">${t('save')}</button></div></form>`);
+  const dialog = showDialog('card-editor', `${heading(t('editCard'))}<form id="card-form"><p class="editor-hint">${t('inlineHint')}</p><div class="editor-layout"><div class="editor-canvas"><div id="draft-preview"></div></div><aside class="editor-settings">${select(t('type'),'type',customTypes.map((type)=>[type,t(type)]),draft.type)}${draft.type!=='character'?select(t('size'),'format',[['small',t('small')],['big',t('big')]],draft.large?'big':'small'):''}${draft.type!=='character'?`<section class="settings-section"><h3>${t('visibility')}</h3>${visibilityFields(draft)}</section>`:''}${draft.type!=='character'&&!isLarge(draft)?descriptionHeightControls(draft):''}<section class="settings-section image-settings"><h3>${t('image')}</h3><input type="file" id="card-image" accept="image/png,image/jpeg,image/webp,image/gif" class="input input-sm" aria-label="${t('image')}"><button type="button" class="button button-small" data-action="remove-image">${t('removeImage')}</button><div class="form-grid"><label class="field"><span>X · %</span><input class="range" type="range" name="imageX" min="0" max="100" value="${draft.imageX??50}"></label><label class="field"><span>Y · %</span><input class="range" type="range" name="imageY" min="0" max="100" value="${draft.imageY??50}"></label></div></section></aside></div><p class="status-message error-message" id="editor-error" role="status"></p><div class="editor-actions">${current.cards.some((c)=>c.id===draft.id)?`<button type="button" class="button button-danger" data-action="delete-card">${t('delete')}</button>`:''}<button type="button" class="button" data-action="close-dialog">${t('cancel')}</button><button type="submit" class="button button-primary">${t('save')}</button></div></form>`);
   $('#card-form').addEventListener('input', (event) => {
     const control = event.target;
     if (control.dataset.edit) {
@@ -315,9 +320,11 @@ function renderDraftPreview() {
 }
 function editCard(cardId) {
   const current=collection();if(current.id==='standard')return;
+  const card = cardId ? current.cards.find((card) => card.id === cardId) : null;
+  if (cardId && !customTypes.includes(card?.type)) return;
   dialogs['card-viewer'].close();editorCollection=current.id;
-  draft=cardId?structuredClone(current.cards.find((card)=>card.id===cardId)):{id:id(),type:filter==='all'?'item':filter,name:'',rank:'',locale,markdown:'',image:'',fields:{},large:filter==='character'};
-  if(!draft)return;draft=collectionCard(draft);renderEditor();
+  draft=card?structuredClone(card):{id:id(),type:customTypes.includes(filter)?filter:'item',name:'',rank:'',locale,markdown:'',image:'',fields:{},large:filter==='character'};
+  draft=collectionCard(draft);renderEditor();
 }
 function assetsHelp() {
   showDialog('assets-help', `${heading(t('assetsHelp'))}<div class="help-content"><p>${t('assetsIntro')}</p><ol><li>${t('helpCollections')}</li><li>${t('helpEditing')}</li><li>${t('helpPrinting')}</li><li>${t('helpDuplex')}</li></ol><p>${t('local')}</p></div>`);
@@ -347,7 +354,7 @@ function sheetMarkup({ cards, reverse, marks }, paper) {
       : angle === -90 ? `translateY(${boxHeight / paper.width * 100}cqw) rotate(-90deg)`
       : angle === 180 ? 'translate(100%,100%) rotate(180deg)' : '';
     return `<div class="sheet-card" style="left:${x / paper.width * 100}%;top:${y / paper.height * 100}%;width:${width / paper.width * 100}%;height:${height / paper.height * 100}%;transform:${transform}">
-      ${reverse ? renderBack(item.large, item.style) : renderCard(item.card, item.style)}
+      ${reverse ? renderBack(item.card, item.style) : renderCard(item.card, item.style)}
     </div>`;
   }).join('');
   const overlay = marks.length ? `<svg class="crop-overlay" viewBox="0 0 ${paper.width} ${paper.height}" fill="none" stroke="#555" stroke-width=".1" aria-hidden="true">
@@ -385,7 +392,7 @@ function printCardSettings(key) {
   const card=cardById(entry.collectionId,entry.cardId)||entry.card;
   const dialog=showDialog('print-card-dialog',`${heading(t('cardSettings'))}<p class="print-card-name">${escape(card.name||t('newCard'))}</p><p class="setting-note">${t('overrideHint')}</p><form id="print-card-settings" class="form-grid"></form><div class="editor-actions"><button type="button" class="button" data-reset-print-style>${t('resetAppearance')}</button><button type="button" class="button button-primary" data-action="close-dialog">${t('done')}</button></div>`);
   const form=$('#print-card-settings');
-  const render=()=>{form.innerHTML=overrideFields(printStyle(entry),entry.appearance);};
+  const render=()=>{form.innerHTML=overrideFields(printStyle(entry),entry.appearance,card);};
   render();
   form.addEventListener('submit',(event)=>event.preventDefault());
   form.addEventListener('input',(event)=>{
@@ -446,7 +453,7 @@ async function exportCollection() {
   downloadFile(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}),`${current.name.replace(/[<>:"/\\|?*]/g,'-')}.nimora.json`);
 }
 function importedCard(raw) {
-  if (!raw || typeof raw.name!=='string' || !types.includes(raw.type)) throw new Error('Invalid card');
+  if (!raw || typeof raw.name!=='string' || !customTypes.includes(raw.type)) throw new Error('Invalid card');
   if (raw.image && !/^data:image\/(png|jpeg|webp|gif|svg\+xml);base64,/i.test(raw.image)) throw new Error('Images must be embedded');
   return prepareCustomCard({id:id(),name:raw.name,type:raw.type,rank:String(raw.rank||''),locale:raw.locale==='en'?'en':'ru',markdown:String(raw.markdown||''),image:raw.image||'',fields:raw.fields&&typeof raw.fields==='object'?Object.fromEntries(Object.entries(raw.fields).filter(([key])=>key!=='tags')):{},properties:Array.isArray(raw.properties)?raw.properties.filter((property)=>typeof property.key==='string'&&typeof property.label==='string').map((property)=>({key:property.key,label:property.label,value:String(property.value??'')})):[],large:raw.large===true,descriptionHeight:Math.max(0,Math.min(170,Number(raw.descriptionHeight??0))),noTint:true,elements:cardElements(raw),imageX:Math.max(0,Math.min(100,Number(raw.imageX??50))),imageY:Math.max(0,Math.min(100,Number(raw.imageY??50)))});
 }
@@ -538,6 +545,7 @@ document.addEventListener('submit', async (event) => {
       if (!next.name) return;
       if (operation==='copy') {
         const source=collection(), sourceCard=source.cards.find((c)=>c.id===form.dataset.card);
+        if (!customTypes.includes(sourceCard?.type)) return;
         const copied=structuredClone(sourceCard);
         copied.id=id();copied.image=await portableImage(copied.image);copied.elements=cardElements(copied);delete copied.style;copied.noTint=true;
         next.cards.push(copied);
@@ -555,7 +563,7 @@ document.addEventListener('submit', async (event) => {
   } finally {submit.disabled=false;}
 });
 $('#asset-search').addEventListener('input',(event)=>{query=event.target.value;renderLibraryCards();});
-$('#type-filter').addEventListener('change',(event)=>{filter=event.target.value;renderLibraryCards();});
+typeFilter.addEventListener('change',(event)=>{filter=event.target.value;renderLibraryCards();});
 printForm.addEventListener('submit', (event) => event.preventDefault());
 printForm.addEventListener('input', (event) => {
   const control = event.target;
@@ -614,10 +622,14 @@ async function initialize() {
     const [cards,storedCollections,storedPrint]=await Promise.all([response.json(),getCollections(),getSetting('print')]);
     standard={id:'standard',name:t('standard'),cards};
     query=$('#asset-search').value;
-    filter=$('#type-filter').value;
+    filter=typeFilter.value;
     collections=storedCollections.map(({styles,...c})=>({...c,cards:c.cards.map((card)=>collectionCard({...card,style:{...styles?.[card.type],...card.style}}))}));
     selection=(storedPrint?.selection||[]).map(({style,...entry})=>{
       const own=Object.fromEntries(Object.entries(entry.appearance||{}).filter(([key])=>Object.hasOwn(defaultStyle,key)));
+      if (entry.card.type === 'utility' && entry.card.noTint === true) {
+        delete own.tint;
+        delete entry.card.noTint;
+      }
       const defaults=entry.tintDefaultApplied?{}:entryDefaults(entry.collectionId,cardById(entry.collectionId,entry.cardId)||entry.card);
       return {...entry,appearance:{...defaults,...own},tintDefaultApplied:true};
     });

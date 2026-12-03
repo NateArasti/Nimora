@@ -6,6 +6,7 @@ import MarkdownIt from 'markdown-it';
 import texmath from 'markdown-it-texmath';
 import katex from 'katex';
 import { createMarkdown, slug } from '../src/lib/markdown.js';
+import { t } from '../src/lib/i18n.js';
 
 const slash = (value) => value.split(path.sep).join('/');
 const pageAnchor = (key) => key.replaceAll('/', '_');
@@ -37,6 +38,19 @@ async function note(root, source) {
       .replace(/%%[\s\S]*?%%/g, ''),
     title: path.basename(source, '.md'),
   };
+}
+
+async function utilityCards(root, locale) {
+  const artwork = (name) => readFile(path.join(root, 'assets/nimora', `${name}.svg`), 'utf8');
+  const [inspiration, tipFront, tipBack] = await Promise.all([
+    artwork(`inspiration_${locale}`), artwork(`Tip Card Front - ${locale}`), artwork(`Tip Card Back - ${locale}`),
+  ]);
+  const cropX = locale === 'en' ? 115 : 21;
+  const inspirationFace = inspiration.replace(/width="\d+" height="\d+" viewBox="[^"]+"/, `width="252" height="352" viewBox="${cropX} 21 252 352"`);
+  return [
+    { id: `${locale}-inspiration`, type: 'utility', locale, name: locale === 'en' ? 'Inspiration' : 'Вдохновение', frontSvg: inspirationFace },
+    { id: `${locale}-tip-card`, type: 'utility', locale, name: locale === 'en' ? 'Tip Card' : 'Карточка-подсказка', large: true, frontSvg: tipFront, backSvg: tipBack },
+  ];
 }
 
 function headings(tokens) {
@@ -77,7 +91,8 @@ export async function buildSiteContent(root, base, version) {
   const records = new Map();
   const sources = new Map();
   const url = (locale, key = '', fragment = '') => {
-    const anchor = data[locale]?.groups[key] || [pageAnchor(key), fragment].filter(Boolean).join('_');
+    const { groups, anchors } = data[locale];
+    const anchor = groups[key] || [anchors[key], fragment].filter(Boolean).join('_');
     return `${base}${locale}/rules/${anchor ? `#${anchor}` : ''}`;
   };
   const asset = (file) => `${base}${file.split('/').map(encodeURIComponent).join('/')}`;
@@ -159,7 +174,6 @@ export async function buildSiteContent(root, base, version) {
           image: imageTarget ? asset(imageTarget.source) : '',
           markdown: sourceNote.body.replace(/!\[[^\]]*\]\([^)]+\)\s*/, '').trim(),
           sourceUrl: `https://github.com/NateArasti/Nimora/blob/main/${source.split('/').map(encodeURIComponent).join('/')}`,
-          rulesUrl: url(locale, key),
         });
         page.assetId = catalog.at(-1).id;
       }
@@ -173,9 +187,7 @@ export async function buildSiteContent(root, base, version) {
       }
     }
     exampleTypes = [...new Set([...exampleTypes, ...catalog.map((card) => card.type)])];
-    const firstExample = `examples_${exampleTypes[0]}`;
-    const groups = { 'basic-rules': 'game-master-and-player', appendices: firstExample, examples: firstExample };
-    data[locale] = { pages, catalog, exampleTypes, groups };
+    data[locale] = { pages, catalog, exampleTypes };
   }
 
   const newKeys = new Map();
@@ -190,10 +202,8 @@ export async function buildSiteContent(root, base, version) {
     const russian = namedPairs[english.name] ? candidates.find((card) => card.name === namedPairs[english.name]) : candidates.length === 1 ? candidates[0] : null;
     const key = `examples/${english.type}/${slug(english.name)}`;
     rekey(englishPage, key);
-    english.rulesUrl = url('en', key);
     if (russian) {
       rekey(data.ru.pages.find((page) => page.assetId === russian.id), key);
-      russian.rulesUrl = url('ru', key);
     }
   }
   for (const english of data.en.pages.filter((page) => page.group === 'extensions' && page.depth === 1)) {
@@ -204,6 +214,28 @@ export async function buildSiteContent(root, base, version) {
     if (russian) rekey(russian, key);
   }
   for (const record of [...records.values(), ...sources.values()]) record.key = newKeys.get(`${record.locale}:${record.key}`) || record.key;
+
+  for (const [locale, content] of Object.entries(data)) {
+    const { exampleTitle, extensionTitle } = locales[locale];
+    const cards = new Map(content.catalog.map((card) => [card.id, card]));
+    content.exampleAnchors = Object.fromEntries(content.exampleTypes.map((type) => [type,
+      locale === 'ru' ? `${slug(exampleTitle)}_${slug(t(type, locale))}` : `examples_${type}`,
+    ]));
+    content.anchors = Object.fromEntries(content.pages.map((page) => {
+      page.legacyAnchor = pageAnchor(page.key);
+      const card = cards.get(page.assetId);
+      const title = slug(page.title.replace(/^\d+\.\s*/, ''));
+      page.anchor = page.legacyAnchor;
+      if (locale === 'ru') {
+        if (card) page.anchor = `${content.exampleAnchors[card.type]}_${title}`;
+        else if (page.group === 'extensions' && page.depth === 1) page.anchor = `${slug(extensionTitle)}_${title}`;
+        else page.anchor = title;
+      }
+      return [page.key, page.anchor];
+    }));
+    const firstExample = content.exampleAnchors[content.exampleTypes[0]];
+    content.groups = { 'basic-rules': content.anchors['game-master-and-player'], appendices: firstExample, examples: firstExample };
+  }
 
   const imageRule = md.renderer.rules.image;
   md.renderer.rules.image = (tokens, index, options, env, renderer) => {
@@ -230,7 +262,6 @@ export async function buildSiteContent(root, base, version) {
 
   for (const [locale, content] of Object.entries(data)) {
     for (const page of content.pages) {
-      page.anchor = pageAnchor(page.key);
       const firstLevel = page.headings[0]?.level || 1;
       const mainSource = page.source === locales[locale].entry;
       const shift = mainSource ? 1 - firstLevel : firstLevel === 1 ? 1 : 0;
@@ -238,9 +269,10 @@ export async function buildSiteContent(root, base, version) {
         if (token.type === 'heading_open' || token.type === 'heading_close') token.tag = `h${Math.min(6, Math.max(1, Number(token.tag.slice(1)) + shift))}`;
       }
       page.headings = page.headings.map(({ id, title, level, index }, order) => {
-        const anchor = mainSource && order === 0 ? page.anchor : `${page.anchor}_${id}`;
+        const suffix = mainSource && order === 0 ? '' : `_${id}`;
+        const anchor = `${page.anchor}${suffix}`;
         page.tokens[index].attrSet('id', anchor);
-        return { id: anchor, title, level: Math.min(6, level + shift) };
+        return { id: anchor, legacyId: `${page.legacyAnchor}${suffix}`, title, level: Math.min(6, level + shift) };
       });
       const title = mainSource ? '' : `<h1 id="${page.anchor}">${md.utils.escapeHtml(page.title)}</h1>`;
       page.html = title + md.renderer.render(page.tokens, md.options, { source: page.source, locale });
@@ -249,9 +281,11 @@ export async function buildSiteContent(root, base, version) {
       if (page.depth === 0 && !content.groups[page.key] && children.length) page.html += `<nav class="chapter-links">${children.map((p) => `<a href="${url(locale, p.key)}">${md.utils.escapeHtml(p.title)}</a>`).join('')}</nav>`;
     }
     for (const card of content.catalog) {
-      const cardSource = content.pages.find((p) => p.assetId === card.id).source;
-      card.html = md.render(card.markdown, { source: cardSource, locale });
+      const page = content.pages.find((p) => p.assetId === card.id);
+      card.html = md.render(card.markdown, { source: page.source, locale });
+      card.rulesUrl = url(locale, page.key);
     }
+    content.catalog.unshift(...await utilityCards(root, locale));
   }
   return { version, base, locales: data };
 }

@@ -17,6 +17,7 @@ function targetFromHash(hash) {
   try { return decodeURIComponent(hash.slice(1)) || data.defaultKey; }
   catch { return ''; }
 }
+const resolveTarget = (target) => Object.hasOwn(data.aliases,target) ? data.aliases[target] : target;
 function viewNodes(view) {
   if (!view.cardAnchor) return [templates.get(view.key).content.cloneNode(true)];
   const example = templates.get(view.parent).content.getElementById(view.cardAnchor);
@@ -36,7 +37,7 @@ function navigate(target,push=false) {
   const view=views.get(data.targets[target]);
   const nextHash=`#${encodeURIComponent(target)}`;
   if(push&&location.hash!==nextHash)history.pushState(null,'',nextHash);
-  languageLink.hash=data.anchorMap[target]||view.key;
+  languageLink.hash=data.anchorMap[target]||data.anchorMap[view.key]||'';
   const changed=current!==view.key;
   if(changed) {
     host.replaceChildren(...viewNodes(view));
@@ -68,16 +69,19 @@ function navigate(target,push=false) {
   });
 }
 function navigateHash() {
-  const target=targetFromHash(location.hash);
-  if(target==='main'&&current)return;
-  navigate(Object.hasOwn(data.targets,target)?target:data.defaultKey);
+  const requested=targetFromHash(location.hash);
+  if(requested==='main'&&current)return;
+  const target=resolveTarget(requested);
+  if(!Object.hasOwn(data.targets,target)) { navigate(data.defaultKey); return; }
+  if(target!==requested)history.replaceState(null,'',`#${encodeURIComponent(target)}`);
+  navigate(target);
 }
 document.addEventListener('click',(event)=>{
   const link=event.target.closest('a[href]');
   if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target==='_blank')return;
   const url=new URL(link.href,location.href);
   if(url.origin!==location.origin||url.pathname!==location.pathname||!url.hash)return;
-  const target=targetFromHash(url.hash);
+  const target=resolveTarget(targetFromHash(url.hash));
   if(!Object.hasOwn(data.targets,target))return;
   event.preventDefault();navigate(target,true);
 });

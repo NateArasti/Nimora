@@ -38,7 +38,7 @@ export async function createPdf({ paper, sheets }, { orientation, monochrome }, 
   const host = document.createElement('div');
   host.className = 'export-host';
   document.body.append(host);
-  const fronts = new Map(), backs = new Map(), rotations = new Map();
+  const faces = new Map(), backs = new Map(), rotations = new Map();
   const pages = sheets.flat();
   let fontEmbedCSS;
   try {
@@ -48,10 +48,10 @@ export async function createPdf({ paper, sheets }, { orientation, monochrome }, 
       for (const item of cards) {
         const { x, y, boxWidth, boxHeight, angle, large } = item;
         const width = large ? 520 : 252;
-        if (reverse) {
+        if (reverse && !item.card.backSvg) {
           const backKey = JSON.stringify([large, item.style]);
           if (!backs.has(backKey)) {
-            const back = renderBack(large, item.style);
+            const back = renderBack(item.card, item.style);
             backs.set(backKey, monochrome ? grayscale(back) : back);
           }
           const source = new DOMParser().parseFromString(backs.get(backKey), 'image/svg+xml').documentElement;
@@ -66,8 +66,9 @@ export async function createPdf({ paper, sheets }, { orientation, monochrome }, 
           await doc.svg(svg, { x, y, width: boxWidth, height: boxHeight });
           continue;
         }
-        if (!fronts.has(item.key)) {
-          host.innerHTML = renderCard(item.card, item.style);
+        const faceKey = `${item.key}:${reverse}`;
+        if (!faces.has(faceKey)) {
+          host.innerHTML = reverse ? renderBack(item.card, item.style) : renderCard(item.card, item.style);
           const node = host.firstElementChild;
           node.style.width = `${width}px`;
           await Promise.all([...node.querySelectorAll('img')].map((image) => image.decode()));
@@ -75,11 +76,11 @@ export async function createPdf({ paper, sheets }, { orientation, monochrome }, 
           if (node.hasAttribute('data-overflow')) throw new Error('CARD_OVERFLOW', { cause: item.card.name });
           fontEmbedCSS ??= await getFontEmbedCSS(node);
           const canvas = await toCanvas(node, { pixelRatio: item.width * 300 / 25.4 / width, fontEmbedCSS, backgroundColor: 'transparent' });
-          fronts.set(item.key, canvas);
+          faces.set(faceKey, canvas);
         }
-        const imageKey = `${item.key}:${angle}`;
+        const imageKey = `${faceKey}:${angle}`;
         if (!rotations.has(imageKey)) {
-          rotations.set(imageKey, rotateCanvas(fronts.get(item.key), angle, monochrome).toDataURL('image/png'));
+          rotations.set(imageKey, rotateCanvas(faces.get(faceKey), angle, monochrome).toDataURL('image/png'));
         }
         doc.addImage(rotations.get(imageKey), 'PNG', x, y, boxWidth, boxHeight, imageKey, 'FAST');
       }

@@ -1,7 +1,7 @@
 ---
 import Shell from '../../../layouts/Shell.astro';
 import { base } from '../../../lib/site.js';
-import { t } from '../../../lib/i18n.js';
+import { t, types } from '../../../lib/i18n.js';
 import { icon } from '../../../lib/icons.js';
 export function getStaticPaths() { return ['ru', 'en'].map((locale) => ({ params: { locale } })); }
 const { locale } = Astro.params;
@@ -24,7 +24,7 @@ const { locale } = Astro.params;
             <button type="button" class="button button-quiet icon-button" data-action="export" aria-label={t('export', locale)} title={t('export', locale)}><Fragment set:html={icon('download', base)} /></button>
           </div>
         </header>
-        <div class="library-toolbar"><div class="search-field"><Fragment set:html={icon('search', base)} /><input id="asset-search" type="search" class="input" placeholder={t('search', locale)} aria-label={t('search', locale)} /></div><select class="select" id="type-filter" aria-label={t('type', locale)}>{['all','character','item','ability','trait'].map((type) => <option value={type}>{t(type, locale)}</option>)}</select></div>
+        <div class="library-toolbar"><div class="search-field"><Fragment set:html={icon('search', base)} /><input id="asset-search" type="search" class="input" placeholder={t('search', locale)} aria-label={t('search', locale)} /></div><select class="select" id="type-filter" aria-label={t('type', locale)}>{['all', ...types].map((type) => <option value={type}>{t(type, locale)}</option>)}</select></div>
         <div id="library-content"><p class="empty-state">{t('loading', locale)}</p></div>
       </div>
     </section>

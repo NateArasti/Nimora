@@ -29,6 +29,6 @@ npm run build
 npm run preview
 ```
 
-Build output goes to `web/dist/`. Set the GitHub Pages source to **GitHub Actions**. Deployment runs on pushes to the default branch, published releases, or manual dispatch. [Workflow](../.github/workflows/site.yml)
+Build output goes to `web/dist/`. Set the GitHub Pages source to **GitHub Actions**. If the `github-pages` environment restricts deployment branches, allow `web`. Each push to `web` builds and deploys the site. [Workflow](../.github/workflows/site.yml)
 
-`NIMORA_BASE` overrides `/Nimora`. `NIMORA_VERSION` sets the version under the logo. The default is the latest release in CI and the `package.json` version locally.
+`NIMORA_BASE` overrides `/Nimora`. The version under the logo comes from [version.txt](../version.txt).

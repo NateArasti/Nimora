@@ -29,6 +29,6 @@ npm run build
 npm run preview
 ```
 
-Сборка лежит в `web/dist/`. В настройках GitHub Pages выберите **GitHub Actions**. Сайт публикуется после изменений в основной ветке, выхода релиза или ручного запуска. [Workflow](../.github/workflows/site.yml)
+Сборка лежит в `web/dist/`. В настройках GitHub Pages выберите **GitHub Actions**. Если окружение `github-pages` ограничивает ветки для публикации, разрешите `web`. Сайт собирается и публикуется при каждом пуше в `web`. [Workflow](../.github/workflows/site.yml)
 
-`NIMORA_BASE` меняет префикс `/Nimora`. `NIMORA_VERSION` задаёт версию под логотипом. По умолчанию в CI берётся последний релиз, локально — версия из `package.json`.
+`NIMORA_BASE` меняет префикс `/Nimora`. Версия под логотипом берётся из [version.txt](../version.txt).
