@@ -1,13 +1,14 @@
 title: Nimora
 root: ../..
-output: output/{title}-{lang}-{theme}
+versionFile: version.txt
+output: output/{title}-{version}-{lang}-{theme}
 defaultLanguage: ru
 defaultTheme: light
 page:
   size: A4
   margin: 16mm
   fontSize: 12pt
-tocDepth: 3
+tocDepth: 6
 styles:
   - tools/pdf/book.css
   - tools/pdf/templates/nimora-cards.css

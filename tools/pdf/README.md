@@ -31,13 +31,17 @@ npm run pdf -- --all --keep-html
 
 Languages: `ru`, `en`. Themes: `light`, `dark`, `bw`. Defaults come from [book.yaml](book.yaml). Output is written to this tool's `output/` folder and ignored by Git. The package, dependencies, config, and build files are all contained in `tools/pdf/`.
 
+The builder clears `tools/pdf/output/` once per run before writing the first result there. `--all` keeps every result from that run. Builds directed elsewhere leave the managed folder alone.
+
 From the repository root, use `npm --prefix tools/pdf run pdf -- --lang en --theme light`.
 
 `--all` builds every language/theme combination defined in the config, including any added later. Add `--lang ru` to build all themes for one language, or `--theme bw` to build one theme for every language.
 
 Only PDF is saved by default. `--keep-html` also saves the HTML preview; `--html-only` saves HTML without generating PDF. Both work with `--all`.
 
-Options: `--config path/to/book.yaml`, `--output path/to/book.pdf`, `--all`, `--keep-html`, `--html-only`, `--browser chrome`, `--browser msedge`, `--help`. Output paths support `{title}`, `{lang}`, and `{theme}`, for example `--all --output "output/{title}-{lang}-{theme}.pdf"`. Batch output paths must be distinct. An installed Chrome or Edge can replace the downloaded Chromium; skip `pdf:setup` when using either browser.
+Options: `--config path/to/book.yaml`, `--output path/to/book.pdf`, `--all`, `--keep-html`, `--html-only`, `--browser chrome`, `--browser msedge`, `--help`. Output paths support `{title}`, `{version}`, `{lang}`, and `{theme}`, for example `--all --output "output/{title}-{version}-{lang}-{theme}.pdf"`. Batch output paths must be distinct. An installed Chrome or Edge can replace the downloaded Chromium; skip `pdf:setup` when using either browser.
+
+`versionFile` is relative to `root`. Nimora reads `version.txt` for the cover and default filenames, such as `Nimora-v0.3.0-en-bw.pdf`.
 
 ## Content and configuration
 

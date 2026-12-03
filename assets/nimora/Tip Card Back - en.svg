@@ -1,0 +1,255 @@
+<svg width="520" height="352" viewBox="0 0 520 352" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="2" y="2" width="516" height="348" fill="#E1D1B5" stroke-width="4" stroke="#432818"/>
+<g clip-path="url(#clip0_80_345)">
+<g clip-path="url(#clip1_80_345)">
+<rect x="10" y="10" width="329" height="332" rx="5" fill="#E1D1B5"/>
+<rect x="10" y="10" width="329" height="332" rx="5" fill="white" fill-opacity="0.43"/>
+<rect width="329" height="22" transform="translate(10 10)" fill="#E1D1B5"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="12" font-weight="bold" letter-spacing="0em"><tspan x="16" y="24.974">Actions</tspan></text>
+<mask id="path-5-inside-1_80_345" fill="white">
+<path d="M10 32H339V51.35H10V32Z"/>
+</mask>
+<path d="M10 32H339V51.35H10V32Z" fill="#E1D1B5"/>
+<path d="M10 32H339V51.35H10V32Z" fill="white" fill-opacity="0.43"/>
+<path d="M10 32V32.35H339V32V31.65H10V32Z" fill="#BB9457" mask="url(#path-5-inside-1_80_345)"/>
+<mask id="path-7-inside-2_80_345" fill="white">
+<path d="M10 32.35H117V51.35H10V32.35Z"/>
+</mask>
+<path d="M117 32.35H116.65V51.35H117H117.35V32.35H117Z" fill="#BB9457" mask="url(#path-7-inside-2_80_345)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="16" y="44.7634">Attack</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" letter-spacing="0em"><tspan x="123" y="44.7634">Deal </tspan><tspan x="169.063" y="44.7634">, </tspan><tspan x="190.688" y="44.7634"> or </tspan><tspan x="222.789" y="44.7634"> a target, etc.</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-style="italic" letter-spacing="0em"><tspan x="141.247" y="44.7634">damage</tspan><tspan x="173.025" y="44.7634">move</tspan><tspan x="202" y="44.7634">injure</tspan></text>
+<mask id="path-11-inside-3_80_345" fill="white">
+<path d="M10 51.35H339V70.7H10V51.35Z"/>
+</mask>
+<path d="M10 51.35H339V70.7H10V51.35Z" fill="#E1D1B5"/>
+<path d="M10 51.35H339V70.7H10V51.35Z" fill="white" fill-opacity="0.2"/>
+<path d="M10 51.35V51.7H339V51.35V51H10V51.35Z" fill="#BB9457" mask="url(#path-11-inside-3_80_345)"/>
+<mask id="path-13-inside-4_80_345" fill="white">
+<path d="M10 51.7H117V70.7H10V51.7Z"/>
+</mask>
+<path d="M117 51.7H116.65V70.7H117H117.35V51.7H117Z" fill="#BB9457" mask="url(#path-13-inside-4_80_345)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="16" y="64.1134">Resist</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" letter-spacing="0em"><tspan x="123" y="64.1134">Try to remove or resist an </tspan><tspan x="234.155" y="64.1134">.</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="213.392" y="64.1134">effect</tspan></text>
+<mask id="path-17-inside-5_80_345" fill="white">
+<path d="M10 70.7H339V90.05H10V70.7Z"/>
+</mask>
+<path d="M10 70.7H339V90.05H10V70.7Z" fill="#E1D1B5"/>
+<path d="M10 70.7H339V90.05H10V70.7Z" fill="white" fill-opacity="0.43"/>
+<path d="M10 70.7V71.05H339V70.7V70.35H10V70.7Z" fill="#BB9457" mask="url(#path-17-inside-5_80_345)"/>
+<mask id="path-19-inside-6_80_345" fill="white">
+<path d="M10 71.05H117V90.05H10V71.05Z"/>
+</mask>
+<path d="M117 71.05H116.65V90.05H117H117.35V71.05H117Z" fill="#BB9457" mask="url(#path-19-inside-6_80_345)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="16" y="83.4634">Help</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" letter-spacing="0em"><tspan x="123" y="83.4634">Stabilize a </tspan><tspan x="179.422" y="83.4634"> </tspan><tspan x="219.681" y="83.4634"> or help someone </tspan><tspan x="298.258" y="83.4634">.</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-style="italic" letter-spacing="0em"><tspan x="159.71" y="83.4634">dying</tspan><tspan x="281.161" y="83.4634">resist</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="181.264" y="83.4634">Character</tspan></text>
+<mask id="path-23-inside-7_80_345" fill="white">
+<path d="M10 90.05H339V109.4H10V90.05Z"/>
+</mask>
+<path d="M10 90.05H339V109.4H10V90.05Z" fill="#E1D1B5"/>
+<path d="M10 90.05H339V109.4H10V90.05Z" fill="white" fill-opacity="0.2"/>
+<path d="M10 90.05V90.4H339V90.05V89.7H10V90.05Z" fill="#BB9457" mask="url(#path-23-inside-7_80_345)"/>
+<mask id="path-25-inside-8_80_345" fill="white">
+<path d="M10 90.4H117V109.4H10V90.4Z"/>
+</mask>
+<path d="M117 90.4H116.65V109.4H117H117.35V90.4H117Z" fill="#BB9457" mask="url(#path-25-inside-8_80_345)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="16" y="102.813">Disengage</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" letter-spacing="0em"><tspan x="123" y="102.813">Move without provoking </tspan><tspan x="291.008" y="102.813">.</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-style="italic" letter-spacing="0em"><tspan x="212.835" y="102.813">Attacks of Opportunity</tspan></text>
+<mask id="path-29-inside-9_80_345" fill="white">
+<path d="M10 109.4H339V128.75H10V109.4Z"/>
+</mask>
+<path d="M10 109.4H339V128.75H10V109.4Z" fill="#E1D1B5"/>
+<path d="M10 109.4H339V128.75H10V109.4Z" fill="white" fill-opacity="0.43"/>
+<path d="M10 109.4V109.75H339V109.4V109.05H10V109.4Z" fill="#BB9457" mask="url(#path-29-inside-9_80_345)"/>
+<mask id="path-31-inside-10_80_345" fill="white">
+<path d="M10 109.75H117V128.75H10V109.75Z"/>
+</mask>
+<path d="M117 109.75H116.65V128.75H117H117.35V109.75H117Z" fill="#BB9457" mask="url(#path-31-inside-10_80_345)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="16" y="122.163">Dash</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" letter-spacing="0em"><tspan x="123" y="122.163">Increase your </tspan><tspan x="250.605" y="122.163"> by your base </tspan><tspan x="318.68" y="122.163">.</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="171.453" y="122.163">movement allowance</tspan><tspan x="297.575" y="122.163">speed</tspan></text>
+<mask id="path-35-inside-11_80_345" fill="white">
+<path d="M10 128.75H339V177.15H10V128.75Z"/>
+</mask>
+<path d="M10 128.75H339V177.15H10V128.75Z" fill="#E1D1B5"/>
+<path d="M10 128.75H339V177.15H10V128.75Z" fill="white" fill-opacity="0.2"/>
+<path d="M10 128.75V129.1H339V128.75V128.4H10V128.75Z" fill="#BB9457" mask="url(#path-35-inside-11_80_345)"/>
+<mask id="path-37-inside-12_80_345" fill="white">
+<path d="M10 129.1H117V177.15H10V129.1Z"/>
+</mask>
+<path d="M117 129.1H116.65V177.15H117H117.35V129.1H117Z" fill="#BB9457" mask="url(#path-37-inside-12_80_345)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="16" y="156.038">Dodge</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" letter-spacing="0em"><tspan x="123" y="146.038">Spend your entire </tspan><tspan x="266.355" y="146.038">. Until your next </tspan><tspan x="140.537" y="156.342">, attacks from enemies you can see have </tspan><tspan x="329.524" y="156.342">, </tspan><tspan x="123" y="166.646">and your </tspan><tspan x="180.248" y="166.646"> Checks have </tspan><tspan x="267.765" y="166.646">.</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="187.202" y="146.038">movement allowance</tspan><tspan x="123" y="156.342">turn</tspan><tspan x="278.304" y="156.342">Disadvantage</tspan><tspan x="227.183" y="166.646">Advantage</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-style="italic" letter-spacing="0em"><tspan x="156.152" y="166.646">Agility</tspan></text>
+<mask id="path-41-inside-13_80_345" fill="white">
+<path d="M10 177.15H339V206.5H10V177.15Z"/>
+</mask>
+<path d="M10 177.15H339V206.5H10V177.15Z" fill="#E1D1B5"/>
+<path d="M10 177.15H339V206.5H10V177.15Z" fill="white" fill-opacity="0.43"/>
+<path d="M10 177.15V177.5H339V177.15V176.8H10V177.15Z" fill="#BB9457" mask="url(#path-41-inside-13_80_345)"/>
+<mask id="path-43-inside-14_80_345" fill="white">
+<path d="M10 177.5H117V206.5H10V177.5Z"/>
+</mask>
+<path d="M117 177.5H116.65V206.5H117H117.35V177.5H117Z" fill="#BB9457" mask="url(#path-43-inside-14_80_345)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="16" y="194.913">Grapple</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" letter-spacing="0em"><tspan x="123" y="189.913">Try to grab and hold another </tspan><tspan x="264.333" y="189.913">. Both of you make </tspan><tspan x="123" y="200.217">a contested </tspan><tspan x="181.066" y="200.217"> </tspan><tspan x="207.121" y="200.217">.</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="225.916" y="189.913">Character</tspan><tspan x="182.908" y="200.217">Check</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-style="italic" letter-spacing="0em"><tspan x="163.834" y="200.217">Body</tspan></text>
+<mask id="path-47-inside-15_80_345" fill="white">
+<path d="M10 206.5H339V225.85H10V206.5Z"/>
+</mask>
+<path d="M10 206.5H339V225.85H10V206.5Z" fill="#E1D1B5"/>
+<path d="M10 206.5H339V225.85H10V206.5Z" fill="white" fill-opacity="0.2"/>
+<path d="M10 206.5V206.85H339V206.5V206.15H10V206.5Z" fill="#BB9457" mask="url(#path-47-inside-15_80_345)"/>
+<mask id="path-49-inside-16_80_345" fill="white">
+<path d="M10 206.85H117V225.85H10V206.85Z"/>
+</mask>
+<path d="M117 206.85H116.65V225.85H117H117.35V206.85H117Z" fill="#BB9457" mask="url(#path-49-inside-16_80_345)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="16" y="219.263">Influence</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" letter-spacing="0em"><tspan x="123" y="219.263">Influence another Character&#x2019;s behavior.</tspan></text>
+<mask id="path-53-inside-17_80_345" fill="white">
+<path d="M10 225.85H339V274.25H10V225.85Z"/>
+</mask>
+<path d="M10 225.85H339V274.25H10V225.85Z" fill="#E1D1B5"/>
+<path d="M10 225.85H339V274.25H10V225.85Z" fill="white" fill-opacity="0.43"/>
+<path d="M10 225.85V226.2H339V225.85V225.5H10V225.85Z" fill="#BB9457" mask="url(#path-53-inside-17_80_345)"/>
+<mask id="path-55-inside-18_80_345" fill="white">
+<path d="M10 226.2H117V274.25H10V226.2Z"/>
+</mask>
+<path d="M117 226.2H116.65V274.25H117H117.35V226.2H117Z" fill="#BB9457" mask="url(#path-55-inside-18_80_345)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="16" y="253.138">Hold</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" letter-spacing="0em"><tspan x="123" y="243.138">Spend both an </tspan><tspan x="202.377" y="243.138"> and a </tspan><tspan x="277.181" y="243.138"> to hold an </tspan><tspan x="149.252" y="253.442">. When the trigger occurs, spend a </tspan><tspan x="304.008" y="253.442"> to take </tspan><tspan x="123" y="263.746">or cancel the </tspan><tspan x="195.127" y="263.746">. Spent resources aren&#x2019;t refunded.</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="176.125" y="243.138">Action</tspan><tspan x="224.766" y="243.138">Bonus Action</tspan><tspan x="123" y="253.442">Action</tspan><tspan x="269.364" y="253.442">Reaction</tspan><tspan x="168.874" y="263.746">Action</tspan></text>
+<mask id="path-59-inside-19_80_345" fill="white">
+<path d="M10 274.25H339V322.65H10V274.25Z"/>
+</mask>
+<path d="M10 274.25H339V322.65H10V274.25Z" fill="#E1D1B5"/>
+<path d="M10 274.25H339V322.65H10V274.25Z" fill="white" fill-opacity="0.2"/>
+<path d="M10 274.25V274.6H339V274.25V273.9H10V274.25Z" fill="#BB9457" mask="url(#path-59-inside-19_80_345)"/>
+<mask id="path-61-inside-20_80_345" fill="white">
+<path d="M10 274.6H117V322.65H10V274.6Z"/>
+</mask>
+<path d="M117 274.6H116.65V322.65H117H117.35V274.6H117Z" fill="#BB9457" mask="url(#path-61-inside-20_80_345)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="16" y="301.538">Prepare</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" letter-spacing="0em"><tspan x="123" y="296.538">Prepare a longer </tspan><tspan x="207.39" y="296.538"> for your next </tspan><tspan x="274.054" y="296.538">. This may grant </tspan><tspan x="163.582" y="306.842">.</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="181.138" y="296.538">Action</tspan><tspan x="256.517" y="296.538">turn</tspan><tspan x="123" y="306.842">Advantage</tspan></text>
+<mask id="path-65-inside-21_80_345" fill="white">
+<path d="M10 322.65H339V342H10V322.65Z"/>
+</mask>
+<path d="M10 322.65H339V342H10V322.65Z" fill="#E1D1B5"/>
+<path d="M10 322.65H339V342H10V322.65Z" fill="white" fill-opacity="0.43"/>
+<path d="M10 322.65V323H339V322.65V322.3H10V322.65Z" fill="#BB9457" mask="url(#path-65-inside-21_80_345)"/>
+<mask id="path-67-inside-22_80_345" fill="white">
+<path d="M10 323H117V342H10V323Z"/>
+</mask>
+<path d="M117 323H116.65V342H117H117.35V323H117Z" fill="#BB9457" mask="url(#path-67-inside-22_80_345)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="16" y="335.413">Team Action</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" letter-spacing="0em"><tspan x="123" y="335.413">Combine consecutive </tspan><tspan x="221.801" y="335.413"> with an ally.</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="200.948" y="335.413">turns</tspan></text>
+</g>
+<rect x="10.5" y="10.5" width="328" height="331" rx="4.5" stroke="#BB9457"/>
+</g>
+<g clip-path="url(#clip2_80_345)">
+<g clip-path="url(#clip3_80_345)">
+<rect x="343" y="10" width="167" height="196" rx="5" fill="#E1D1B5"/>
+<rect x="343" y="10" width="167" height="196" rx="5" fill="white" fill-opacity="0.43"/>
+<rect width="167" height="22" transform="translate(343 10)" fill="#E1D1B5"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="12" font-weight="bold" letter-spacing="0em"><tspan x="349" y="24.974">Bonus Actions</tspan></text>
+<mask id="path-74-inside-23_80_345" fill="white">
+<path d="M343 32H510V90H343V32Z"/>
+</mask>
+<path d="M343 32H510V90H343V32Z" fill="#E1D1B5"/>
+<path d="M343 32H510V90H343V32Z" fill="white" fill-opacity="0.43"/>
+<path d="M343 32V32.35H510V32V31.65H343V32Z" fill="#BB9457" mask="url(#path-74-inside-23_80_345)"/>
+<mask id="path-76-inside-24_80_345" fill="white">
+<path d="M343 32.35H410.954V90H343V32.35Z"/>
+</mask>
+<path d="M410.954 32.35H410.731V90H410.954H411.176V32.35H410.954Z" fill="#BB9457" mask="url(#path-76-inside-24_80_345)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="349" y="64.0864">Analyze</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" letter-spacing="0em"><tspan x="416.954" y="54.0864">Try to learn something </tspan><tspan x="416.954" y="64.3864">about a </tspan><tspan x="464.202" y="64.3864">, </tspan><tspan x="455.371" y="74.6864">, or </tspan><tspan x="486.223" y="74.6864">.</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="445.021" y="64.3864">place</tspan><tspan x="416.954" y="74.6864">Character</tspan><tspan x="468.802" y="74.6864">item</tspan></text>
+<mask id="path-80-inside-25_80_345" fill="white">
+<path d="M343 90H510V148H343V90Z"/>
+</mask>
+<path d="M343 90H510V148H343V90Z" fill="#E1D1B5"/>
+<path d="M343 90H510V148H343V90Z" fill="white" fill-opacity="0.2"/>
+<path d="M343 90V90.35H510V90V89.65H343V90Z" fill="#BB9457" mask="url(#path-80-inside-25_80_345)"/>
+<mask id="path-82-inside-26_80_345" fill="white">
+<path d="M343 90.35H410.954V148H343V90.35Z"/>
+</mask>
+<path d="M410.954 90.35H410.731V148H410.954H411.176V90.35H410.954Z" fill="#BB9457" mask="url(#path-82-inside-26_80_345)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="349" y="122.086">Item</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" letter-spacing="0em"><tspan x="416.954" y="117.086">Draw or use a quick-</tspan><tspan x="416.954" y="127.386">access </tspan><tspan x="456.557" y="127.386">.</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="439.136" y="127.386">item</tspan></text>
+<mask id="path-86-inside-27_80_345" fill="white">
+<path d="M343 148H510V206H343V148Z"/>
+</mask>
+<path d="M343 148H510V206H343V148Z" fill="#E1D1B5"/>
+<path d="M343 148H510V206H343V148Z" fill="white" fill-opacity="0.43"/>
+<path d="M343 148V148.35H510V148V147.65H343V148Z" fill="#BB9457" mask="url(#path-86-inside-27_80_345)"/>
+<mask id="path-88-inside-28_80_345" fill="white">
+<path d="M343 148.35H410.954V206H343V148.35Z"/>
+</mask>
+<path d="M410.954 148.35H410.731V206H410.954H411.176V148.35H410.954Z" fill="#BB9457" mask="url(#path-88-inside-28_80_345)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="349" y="180.086">Push</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" letter-spacing="0em"><tspan x="416.954" y="175.086">Push another </tspan><tspan x="455.371" y="185.386">.</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="416.954" y="185.386">Character</tspan></text>
+</g>
+<rect x="343.5" y="10.5" width="166" height="195" rx="4.5" stroke="#BB9457"/>
+<g clip-path="url(#clip4_80_345)">
+<rect x="343" y="210" width="167" height="132" rx="5" fill="#E1D1B5"/>
+<rect x="343" y="210" width="167" height="132" rx="5" fill="white" fill-opacity="0.43"/>
+<rect width="167" height="22" transform="translate(343 210)" fill="#E1D1B5"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="12" font-weight="bold" letter-spacing="0em"><tspan x="349" y="224.974">Reactions</tspan></text>
+<mask id="path-95-inside-29_80_345" fill="white">
+<path d="M343 232H510V287H343V232Z"/>
+</mask>
+<path d="M343 232H510V287H343V232Z" fill="#E1D1B5"/>
+<path d="M343 232H510V287H343V232Z" fill="white" fill-opacity="0.43"/>
+<path d="M343 232V232.35H510V232V231.65H343V232Z" fill="#BB9457" mask="url(#path-95-inside-29_80_345)"/>
+<mask id="path-97-inside-30_80_345" fill="white">
+<path d="M343 232.35H410.954V287H343V232.35Z"/>
+</mask>
+<path d="M410.954 232.35H410.731V287H410.954H411.176V232.35H410.954Z" fill="#BB9457" mask="url(#path-97-inside-30_80_345)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="349" y="257.586">Attack of </tspan><tspan x="349" y="267.886">Opportunity</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" letter-spacing="0em"><tspan x="416.954" y="252.586">Attack a </tspan><tspan x="486.618" y="252.586"> </tspan><tspan x="416.954" y="262.886">who moves out of your </tspan><tspan x="416.954" y="273.186">reach on their </tspan><tspan x="484.786" y="273.186">.</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="448.201" y="252.586">Character</tspan><tspan x="467.248" y="273.186">turn</tspan></text>
+<mask id="path-101-inside-31_80_345" fill="white">
+<path d="M343 287H510V342H343V287Z"/>
+</mask>
+<path d="M343 287H510V342H343V287Z" fill="#E1D1B5"/>
+<path d="M343 287H510V342H343V287Z" fill="white" fill-opacity="0.2"/>
+<path d="M343 287V287.35H510V287V286.65H343V287Z" fill="#BB9457" mask="url(#path-101-inside-31_80_345)"/>
+<mask id="path-103-inside-32_80_345" fill="white">
+<path d="M343 287.35H410.954V342H343V287.35Z"/>
+</mask>
+<path d="M410.954 287.35H410.731V342H410.954H411.176V287.35H410.954Z" fill="#BB9457" mask="url(#path-103-inside-32_80_345)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="349" y="317.586">Counter</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" letter-spacing="0em"><tspan x="416.954" y="307.586">React on others&#x2019; </tspan><tspan x="497.112" y="307.586"> </tspan><tspan x="416.954" y="317.886">as described by your </tspan><tspan x="416.954" y="328.186">abilities.</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="476.259" y="307.586">turns</tspan></text>
+</g>
+<rect x="343.5" y="210.5" width="166" height="131" rx="4.5" stroke="#BB9457"/>
+</g>
+<defs>
+<clipPath id="clip0_80_345">
+<rect width="329" height="332" fill="white" transform="translate(10 10)"/>
+</clipPath>
+<clipPath id="clip1_80_345">
+<rect x="10" y="10" width="329" height="332" rx="5" fill="white"/>
+</clipPath>
+<clipPath id="clip2_80_345">
+<rect width="167" height="332" fill="white" transform="translate(343 10)"/>
+</clipPath>
+<clipPath id="clip3_80_345">
+<rect x="343" y="10" width="167" height="196" rx="5" fill="white"/>
+</clipPath>
+<clipPath id="clip4_80_345">
+<rect x="343" y="210" width="167" height="132" rx="5" fill="white"/>
+</clipPath>
+</defs>
+</svg>

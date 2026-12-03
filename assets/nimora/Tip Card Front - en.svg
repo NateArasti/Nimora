@@ -1,0 +1,331 @@
+<svg width="520" height="352" viewBox="0 0 520 352" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="2" y="2" width="516" height="348" fill="#E1D1B5" stroke-width="4" stroke="#432818"/>
+<g clip-path="url(#clip0_80_312)">
+<g clip-path="url(#clip1_80_312)">
+<rect x="10" y="10" width="128" height="167" rx="5" fill="#E1D1B5"/>
+<rect x="10" y="10" width="128" height="167" rx="5" fill="white" fill-opacity="0.43"/>
+<rect width="128" height="22" transform="translate(10 10)" fill="#E1D1B5"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="12" font-weight="bold" letter-spacing="0em"><tspan x="16" y="24.974">Ranks</tspan></text>
+<mask id="path-5-inside-1_80_312" fill="white">
+<path d="M9.99988 32H138V48.35H9.99988V32Z"/>
+</mask>
+<path d="M9.99988 32H138V48.35H9.99988V32Z" fill="#E1D1B5"/>
+<path d="M9.99988 32H138V48.35H9.99988V32Z" fill="white" fill-opacity="0.43"/>
+<path d="M9.99988 32V32.35H138V32V31.65H9.99988V32Z" fill="#BB9457" mask="url(#path-5-inside-1_80_312)"/>
+<mask id="path-7-inside-2_80_312" fill="white">
+<path d="M9.99988 32.35H63.4999V48.35H9.99988V32.35Z"/>
+</mask>
+<path d="M63.4999 32.35H63.3249V48.35H63.4999H63.6749V32.35H63.4999Z" fill="#BB9457" mask="url(#path-7-inside-2_80_312)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" font-weight="bold" letter-spacing="0em"><tspan x="25.1096" y="43.495">Rank</tspan></text>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" font-weight="bold" letter-spacing="0em"><tspan x="82.4003" y="43.495">Modifier</tspan></text>
+<mask id="path-11-inside-3_80_312" fill="white">
+<path d="M9.99988 48.35H138V66.7286H9.99988V48.35Z"/>
+</mask>
+<path d="M9.99988 48.35H138V66.7286H9.99988V48.35Z" fill="#E1D1B5"/>
+<path d="M9.99988 48.35H138V66.7286H9.99988V48.35Z" fill="white" fill-opacity="0.2"/>
+<path d="M9.99988 48.35V48.7H138V48.35V48H9.99988V48.35Z" fill="#BB9457" mask="url(#path-11-inside-3_80_312)"/>
+<mask id="path-13-inside-4_80_312" fill="white">
+<path d="M9.99988 48.7H63.4999V66.7286H9.99988V48.7Z"/>
+</mask>
+<path d="M63.4999 48.7H63.3249V66.7286H63.4999H63.6749V48.7H63.4999Z" fill="#BB9457" mask="url(#path-13-inside-4_80_312)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" font-weight="bold" letter-spacing="0em"><tspan x="33.9329" y="60.8593">F</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" letter-spacing="0em"><tspan x="95.3495" y="60.8593">&#x2212;6</tspan></text>
+<mask id="path-17-inside-5_80_312" fill="white">
+<path d="M9.99988 66.7286H138V85.1071H9.99988V66.7286Z"/>
+</mask>
+<path d="M9.99988 66.7286H138V85.1071H9.99988V66.7286Z" fill="#E1D1B5"/>
+<path d="M9.99988 66.7286H138V85.1071H9.99988V66.7286Z" fill="white" fill-opacity="0.43"/>
+<path d="M9.99988 66.7286V67.0786H138V66.7286V66.3786H9.99988V66.7286Z" fill="#BB9457" mask="url(#path-17-inside-5_80_312)"/>
+<mask id="path-19-inside-6_80_312" fill="white">
+<path d="M9.99988 67.0786H63.4999V85.1071H9.99988V67.0786Z"/>
+</mask>
+<path d="M63.4999 67.0786H63.3249V85.1071H63.4999H63.6749V67.0786H63.4999Z" fill="#BB9457" mask="url(#path-19-inside-6_80_312)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" font-weight="bold" letter-spacing="0em"><tspan x="33.7864" y="79.2379">E</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" letter-spacing="0em"><tspan x="95.3495" y="79.2379">&#x2212;4</tspan></text>
+<mask id="path-23-inside-7_80_312" fill="white">
+<path d="M9.99988 85.1071H138V103.486H9.99988V85.1071Z"/>
+</mask>
+<path d="M9.99988 85.1071H138V103.486H9.99988V85.1071Z" fill="#E1D1B5"/>
+<path d="M9.99988 85.1071H138V103.486H9.99988V85.1071Z" fill="white" fill-opacity="0.2"/>
+<path d="M9.99988 85.1071V85.4571H138V85.1071V84.7571H9.99988V85.1071Z" fill="#BB9457" mask="url(#path-23-inside-7_80_312)"/>
+<mask id="path-25-inside-8_80_312" fill="white">
+<path d="M9.99988 85.4571H63.4999V103.486H9.99988V85.4571Z"/>
+</mask>
+<path d="M63.4999 85.4571H63.3249V103.486H63.4999H63.6749V85.4571H63.4999Z" fill="#BB9457" mask="url(#path-25-inside-8_80_312)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" font-weight="bold" letter-spacing="0em"><tspan x="32.8342" y="97.6164">D</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" letter-spacing="0em"><tspan x="95.3495" y="97.6164">&#x2212;2</tspan></text>
+<mask id="path-29-inside-9_80_312" fill="white">
+<path d="M9.99988 103.486H138V121.864H9.99988V103.486Z"/>
+</mask>
+<path d="M9.99988 103.486H138V121.864H9.99988V103.486Z" fill="#E1D1B5"/>
+<path d="M9.99988 103.486H138V121.864H9.99988V103.486Z" fill="white" fill-opacity="0.43"/>
+<path d="M9.99988 103.486V103.836H138V103.486V103.136H9.99988V103.486Z" fill="#BB9457" mask="url(#path-29-inside-9_80_312)"/>
+<mask id="path-31-inside-10_80_312" fill="white">
+<path d="M9.99988 103.836H63.4999V121.864H9.99988V103.836Z"/>
+</mask>
+<path d="M63.4999 103.836H63.3249V121.864H63.4999H63.6749V103.836H63.4999Z" fill="#BB9457" mask="url(#path-31-inside-10_80_312)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" font-weight="bold" letter-spacing="0em"><tspan x="33.1174" y="115.995">C</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" letter-spacing="0em"><tspan x="98.3475" y="115.995">0</tspan></text>
+<mask id="path-35-inside-11_80_312" fill="white">
+<path d="M9.99988 121.864H138V140.243H9.99988V121.864Z"/>
+</mask>
+<path d="M9.99988 121.864H138V140.243H9.99988V121.864Z" fill="#E1D1B5"/>
+<path d="M9.99988 121.864H138V140.243H9.99988V121.864Z" fill="white" fill-opacity="0.2"/>
+<path d="M9.99988 121.864V122.214H138V121.864V121.514H9.99988V121.864Z" fill="#BB9457" mask="url(#path-35-inside-11_80_312)"/>
+<mask id="path-37-inside-12_80_312" fill="white">
+<path d="M9.99988 122.214H63.4999V140.243H9.99988V122.214Z"/>
+</mask>
+<path d="M63.4999 122.214H63.3249V140.243H63.4999H63.6749V122.214H63.4999Z" fill="#BB9457" mask="url(#path-37-inside-12_80_312)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" font-weight="bold" letter-spacing="0em"><tspan x="33.5325" y="134.374">B</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" letter-spacing="0em"><tspan x="95.3983" y="134.374">+2</tspan></text>
+<mask id="path-41-inside-13_80_312" fill="white">
+<path d="M9.99988 140.243H138V158.621H9.99988V140.243Z"/>
+</mask>
+<path d="M9.99988 140.243H138V158.621H9.99988V140.243Z" fill="#E1D1B5"/>
+<path d="M9.99988 140.243H138V158.621H9.99988V140.243Z" fill="white" fill-opacity="0.43"/>
+<path d="M9.99988 140.243V140.593H138V140.243V139.893H9.99988V140.243Z" fill="#BB9457" mask="url(#path-41-inside-13_80_312)"/>
+<mask id="path-43-inside-14_80_312" fill="white">
+<path d="M9.99988 140.593H63.4999V158.621H9.99988V140.593Z"/>
+</mask>
+<path d="M63.4999 140.593H63.3249V158.621H63.4999H63.6749V140.593H63.4999Z" fill="#BB9457" mask="url(#path-43-inside-14_80_312)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" font-weight="bold" letter-spacing="0em"><tspan x="33.0637" y="152.752">A</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" letter-spacing="0em"><tspan x="95.3983" y="152.752">+4</tspan></text>
+<mask id="path-47-inside-15_80_312" fill="white">
+<path d="M9.99988 158.621H138V177H9.99988V158.621Z"/>
+</mask>
+<path d="M9.99988 158.621H138V177H9.99988V158.621Z" fill="#E1D1B5"/>
+<path d="M9.99988 158.621H138V177H9.99988V158.621Z" fill="white" fill-opacity="0.2"/>
+<path d="M9.99988 158.621V158.971H138V158.621V158.271H9.99988V158.621Z" fill="#BB9457" mask="url(#path-47-inside-15_80_312)"/>
+<mask id="path-49-inside-16_80_312" fill="white">
+<path d="M9.99988 158.971H63.4999V177H9.99988V158.971Z"/>
+</mask>
+<path d="M63.4999 158.971H63.3249V177H63.4999H63.6749V158.971H63.4999Z" fill="#BB9457" mask="url(#path-49-inside-16_80_312)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" font-weight="bold" letter-spacing="0em"><tspan x="34.1917" y="171.131">S</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" letter-spacing="0em"><tspan x="95.3983" y="171.131">+6</tspan></text>
+</g>
+<rect x="10.5" y="10.5" width="127" height="166" rx="4.5" stroke="#BB9457"/>
+<g clip-path="url(#clip2_80_312)">
+<rect x="10" y="181" width="128" height="161" rx="5" fill="#E1D1B5"/>
+<rect x="10" y="181" width="128" height="161" rx="5" fill="white" fill-opacity="0.43"/>
+<rect width="128" height="22" transform="translate(10 181)" fill="#E1D1B5"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="12" font-weight="bold" letter-spacing="0em"><tspan x="16" y="195.974">Exhaustion Stages</tspan></text>
+<mask id="path-56-inside-17_80_312" fill="white">
+<path d="M10 203H138V233.883H10V203Z"/>
+</mask>
+<path d="M10 203H138V233.883H10V203Z" fill="#E1D1B5"/>
+<path d="M10 203H138V233.883H10V203Z" fill="white" fill-opacity="0.43"/>
+<path d="M10 203V203.35H138V203V202.65H10V203Z" fill="#BB9457" mask="url(#path-56-inside-17_80_312)"/>
+<mask id="path-58-inside-18_80_312" fill="white">
+<path d="M10 203.35H63.5V233.883H10V203.35Z"/>
+</mask>
+<path d="M63.5 203.35H63.325V233.883H63.5H63.675V203.35H63.5Z" fill="#BB9457" mask="url(#path-58-inside-18_80_312)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" font-weight="bold" letter-spacing="0em"><tspan x="14" y="221.762">&#60; 1 &#xd7; Step</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" letter-spacing="0em"><tspan x="69.5" y="221.762">No penalty.</tspan></text>
+<mask id="path-62-inside-19_80_312" fill="white">
+<path d="M10 233.883H138V264.767H10V233.883Z"/>
+</mask>
+<path d="M10 233.883H138V264.767H10V233.883Z" fill="#E1D1B5"/>
+<path d="M10 233.883H138V264.767H10V233.883Z" fill="white" fill-opacity="0.2"/>
+<path d="M10 233.883V234.233H138V233.883V233.533H10V233.883Z" fill="#BB9457" mask="url(#path-62-inside-19_80_312)"/>
+<mask id="path-64-inside-20_80_312" fill="white">
+<path d="M10 234.233H63.5V264.767H10V234.233Z"/>
+</mask>
+<path d="M63.5 234.233H63.325V264.767H63.5H63.675V234.233H63.5Z" fill="#BB9457" mask="url(#path-64-inside-20_80_312)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" font-weight="bold" letter-spacing="0em"><tspan x="14" y="252.645">&#x2265; 1 &#xd7; Step</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" letter-spacing="0em"><tspan x="125.174" y="247.145"> </tspan><tspan x="69.5" y="258.345">on all </tspan><tspan x="122.459" y="258.345">.</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" font-weight="bold" letter-spacing="0em"><tspan x="69.5" y="247.145">Disadvantage</tspan><tspan x="92.5371" y="258.345">Checks</tspan></text>
+<mask id="path-68-inside-21_80_312" fill="white">
+<path d="M10 264.767H138V311.117H10V264.767Z"/>
+</mask>
+<path d="M10 264.767H138V311.117H10V264.767Z" fill="#E1D1B5"/>
+<path d="M10 264.767H138V311.117H10V264.767Z" fill="white" fill-opacity="0.43"/>
+<path d="M10 264.767V265.117H138V264.767V264.417H10V264.767Z" fill="#BB9457" mask="url(#path-68-inside-21_80_312)"/>
+<mask id="path-70-inside-22_80_312" fill="white">
+<path d="M10 269.117H63.5V307.117H10V269.117Z"/>
+</mask>
+<path d="M63.5 269.117H63.325V307.117H63.5H63.675V269.117H63.5Z" fill="#BB9457" mask="url(#path-70-inside-22_80_312)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" font-weight="bold" letter-spacing="0em"><tspan x="14" y="291.262">&#x2265; 2 &#xd7; Step</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" letter-spacing="0em"><tspan x="131.346" y="280.262"> </tspan><tspan x="69.5" y="291.462">falls to 0; no </tspan><tspan x="126.473" y="302.662">.</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" font-style="italic" letter-spacing="0em"><tspan x="69.5" y="280.262">Movement speed</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" font-weight="bold" letter-spacing="0em"><tspan x="69.5" y="302.662">Bonus Action</tspan></text>
+<mask id="path-74-inside-23_80_312" fill="white">
+<path d="M10 311.117H138V342H10V311.117Z"/>
+</mask>
+<path d="M10 311.117H138V342H10V311.117Z" fill="#E1D1B5"/>
+<path d="M10 311.117H138V342H10V311.117Z" fill="white" fill-opacity="0.2"/>
+<path d="M10 311.117V311.467H138V311.117V310.767H10V311.117Z" fill="#BB9457" mask="url(#path-74-inside-23_80_312)"/>
+<mask id="path-76-inside-24_80_312" fill="white">
+<path d="M10 311.467H63.5V342H10V311.467Z"/>
+</mask>
+<path d="M63.5 311.467H63.325V342H63.5H63.675V311.467H63.5Z" fill="#BB9457" mask="url(#path-76-inside-24_80_312)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" font-weight="bold" letter-spacing="0em"><tspan x="14" y="329.878">&#x2265; 3 &#xd7; Step</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" letter-spacing="0em"><tspan x="69.5" y="324.378">The </tspan><tspan x="129.002" y="324.378"> </tspan><tspan x="69.5" y="335.578">falls </tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" font-weight="bold" letter-spacing="0em"><tspan x="87.2441" y="324.378">Character</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" font-style="italic" letter-spacing="0em"><tspan x="86.4629" y="335.578">unconscious</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="10" letter-spacing="0em"><tspan x="129.031" y="335.578">.</tspan></text>
+</g>
+<rect x="10.5" y="181.5" width="127" height="160" rx="4.5" stroke="#BB9457"/>
+</g>
+<g clip-path="url(#clip3_80_312)">
+<g clip-path="url(#clip4_80_312)">
+<rect x="142" y="10" width="368" height="332" rx="5" fill="#E1D1B5"/>
+<rect x="142" y="10" width="368" height="332" rx="5" fill="white" fill-opacity="0.43"/>
+<rect width="368" height="22" transform="translate(142 10)" fill="#E1D1B5"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="12" font-weight="bold" letter-spacing="0em"><tspan x="148" y="24.974">Conditions</tspan></text>
+<mask id="path-83-inside-25_80_312" fill="white">
+<path d="M142 32H510V71.35H142V32Z"/>
+</mask>
+<path d="M142 32H510V71.35H142V32Z" fill="#E1D1B5"/>
+<path d="M142 32H510V71.35H142V32Z" fill="white" fill-opacity="0.43"/>
+<path d="M142 32V32.35H510V32V31.65H142V32Z" fill="#BB9457" mask="url(#path-83-inside-25_80_312)"/>
+<mask id="path-85-inside-26_80_312" fill="white">
+<path d="M142 32.35H249V71.35H142V32.35Z"/>
+</mask>
+<path d="M249 32.35H248.65V71.35H249H249.35V32.35H249Z" fill="#BB9457" mask="url(#path-85-inside-26_80_312)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="148" y="54.7634">Prone</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="500" letter-spacing="0em"><tspan x="255" y="44.7634">You can only crawl. Standing costs half your </tspan><tspan x="496.608" y="44.7634">. </tspan><tspan x="255" y="55.0674">Your attacks have </tspan><tspan x="370.889" y="55.0674">. Melee attacks against you have </tspan><tspan x="295.582" y="65.3714">; ranged attacks have </tspan><tspan x="422.837" y="65.3714">.</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="415.901" y="44.7634">maximum movement</tspan><tspan x="319.67" y="55.0674">Disadvantage</tspan><tspan x="255" y="65.3714">Advantage</tspan><tspan x="371.617" y="65.3714">Disadvantage</tspan></text>
+<mask id="path-89-inside-27_80_312" fill="white">
+<path d="M142 71.35H510V100.7H142V71.35Z"/>
+</mask>
+<path d="M142 71.35H510V100.7H142V71.35Z" fill="#E1D1B5"/>
+<path d="M142 71.35H510V100.7H142V71.35Z" fill="white" fill-opacity="0.2"/>
+<path d="M142 71.35V71.7H510V71.35V71H142V71.35Z" fill="#BB9457" mask="url(#path-89-inside-27_80_312)"/>
+<mask id="path-91-inside-28_80_312" fill="white">
+<path d="M142 71.7H249V100.7H142V71.7Z"/>
+</mask>
+<path d="M249 71.7H248.65V100.7H249H249.35V71.7H249Z" fill="#BB9457" mask="url(#path-91-inside-28_80_312)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="148" y="89.1134">Incapacitated</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" letter-spacing="0em"><tspan x="255" y="84.1134">No </tspan><tspan x="298.251" y="84.1134">, </tspan><tspan x="357.943" y="84.1134">, </tspan><tspan x="399.864" y="84.1134">, or </tspan><tspan x="453.096" y="84.1134">. You </tspan><tspan x="255" y="94.4174">automatically fail against a </tspan><tspan x="376.442" y="94.4174">.</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="268.683" y="84.1134">Actions</tspan><tspan x="302.213" y="84.1134">Bonus Actions</tspan><tspan x="361.905" y="84.1134">Reactions</tspan><tspan x="413.296" y="84.1134">movement</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-style="italic" letter-spacing="0em"><tspan x="348.905" y="94.4174">Grapple</tspan></text>
+<mask id="path-95-inside-29_80_312" fill="white">
+<path d="M142 100.7H510V130.05H142V100.7Z"/>
+</mask>
+<path d="M142 100.7H510V130.05H142V100.7Z" fill="#E1D1B5"/>
+<path d="M142 100.7H510V130.05H142V100.7Z" fill="white" fill-opacity="0.43"/>
+<path d="M142 100.7V101.05H510V100.7V100.35H142V100.7Z" fill="#BB9457" mask="url(#path-95-inside-29_80_312)"/>
+<mask id="path-97-inside-30_80_312" fill="white">
+<path d="M142 101.05H249V130.05H142V101.05Z"/>
+</mask>
+<path d="M249 101.05H248.65V130.05H249H249.35V101.05H249Z" fill="#BB9457" mask="url(#path-97-inside-30_80_312)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="148" y="118.463">Stunned</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-style="italic" letter-spacing="0em"><tspan x="255" y="123.767">Agility</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-style="italic" letter-spacing="0em"><tspan x="255" y="113.463">Incapacitated</tspan><tspan x="455.352" y="113.463">Body</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" letter-spacing="0em"><tspan x="302.42" y="113.463"> and unable to speak. You automatically fail </tspan><tspan x="472.584" y="113.463"> and </tspan><tspan x="279.096" y="123.767"> Checks. Attacks against you have </tspan><tspan x="438.659" y="123.767">.</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="398.076" y="123.767">Advantage</tspan></text>
+<mask id="path-101-inside-31_80_312" fill="white">
+<path d="M142 130.05H510V159.4H142V130.05Z"/>
+</mask>
+<path d="M142 130.05H510V159.4H142V130.05Z" fill="#E1D1B5"/>
+<path d="M142 130.05H510V159.4H142V130.05Z" fill="white" fill-opacity="0.2"/>
+<path d="M142 130.05V130.4H510V130.05V129.7H142V130.05Z" fill="#BB9457" mask="url(#path-101-inside-31_80_312)"/>
+<mask id="path-103-inside-32_80_312" fill="white">
+<path d="M142 130.4H249V159.4H142V130.4Z"/>
+</mask>
+<path d="M249 130.4H248.65V159.4H249H249.35V130.4H249Z" fill="#BB9457" mask="url(#path-103-inside-32_80_312)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="148" y="147.813">Restrained</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" letter-spacing="0em"><tspan x="255" y="142.813">You can&#x2019;t move and automatically fail </tspan><tspan x="411.912" y="142.813"> Checks. Your attacks have </tspan><tspan x="306.22" y="153.117">; attacks against you have </tspan><tspan x="435.424" y="153.117">.</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="255" y="153.117">Disadvantage</tspan><tspan x="394.842" y="153.117">Advantage</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-style="italic" letter-spacing="0em"><tspan x="387.816" y="142.813">Agility</tspan></text>
+<mask id="path-107-inside-33_80_312" fill="white">
+<path d="M142 159.4H510V198.75H142V159.4Z"/>
+</mask>
+<path d="M142 159.4H510V198.75H142V159.4Z" fill="#E1D1B5"/>
+<path d="M142 159.4H510V198.75H142V159.4Z" fill="white" fill-opacity="0.43"/>
+<path d="M142 159.4V159.75H510V159.4V159.05H142V159.4Z" fill="#BB9457" mask="url(#path-107-inside-33_80_312)"/>
+<mask id="path-109-inside-34_80_312" fill="white">
+<path d="M142 159.75H249V198.75H142V159.75Z"/>
+</mask>
+<path d="M249 159.75H248.65V198.75H249H249.35V159.75H249Z" fill="#BB9457" mask="url(#path-109-inside-34_80_312)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="148" y="182.163">Unconscious</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-style="italic" letter-spacing="0em"><tspan x="255" y="172.163">Incapacitated</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" letter-spacing="0em"><tspan x="302.42" y="172.163">, unable to speak, and unaware of your surroundings. You </tspan><tspan x="255" y="182.467">fall and drop what you&#x2019;re holding. Attacks against you have </tspan><tspan x="295.582" y="192.771">; hits are </tspan><tspan x="353.145" y="192.771">.</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="255" y="192.771">Advantage</tspan><tspan x="326.39" y="192.771">critical</tspan></text>
+<mask id="path-113-inside-35_80_312" fill="white">
+<path d="M142 198.75H510V228.1H142V198.75Z"/>
+</mask>
+<path d="M142 198.75H510V228.1H142V198.75Z" fill="#E1D1B5"/>
+<path d="M142 198.75H510V228.1H142V198.75Z" fill="white" fill-opacity="0.2"/>
+<path d="M142 198.75V199.1H510V198.75V198.4H142V198.75Z" fill="#BB9457" mask="url(#path-113-inside-35_80_312)"/>
+<mask id="path-115-inside-36_80_312" fill="white">
+<path d="M142 199.1H249V228.1H142V199.1Z"/>
+</mask>
+<path d="M249 199.1H248.65V228.1H249H249.35V199.1H249Z" fill="#BB9457" mask="url(#path-115-inside-36_80_312)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="148" y="216.513">Frightened</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" letter-spacing="0em"><tspan x="255" y="211.513">You have Disadvantage on Checks while you can see the source of your </tspan><tspan x="255" y="221.817">fear. You can&#x2019;t willingly move closer to it.</tspan></text>
+<mask id="path-119-inside-37_80_312" fill="white">
+<path d="M142 228.1H510V257.45H142V228.1Z"/>
+</mask>
+<path d="M142 228.1H510V257.45H142V228.1Z" fill="#E1D1B5"/>
+<path d="M142 228.1H510V257.45H142V228.1Z" fill="white" fill-opacity="0.43"/>
+<path d="M142 228.1V228.45H510V228.1V227.75H142V228.1Z" fill="#BB9457" mask="url(#path-119-inside-37_80_312)"/>
+<mask id="path-121-inside-38_80_312" fill="white">
+<path d="M142 228.45H249V257.45H142V228.45Z"/>
+</mask>
+<path d="M249 228.45H248.65V257.45H249H249.35V228.45H249Z" fill="#BB9457" mask="url(#path-121-inside-38_80_312)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="148" y="245.863">Terrified</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" letter-spacing="0em"><tspan x="255" y="240.863">The </tspan><tspan x="309.742" y="240.863"> is so </tspan><tspan x="363.801" y="240.863"> that they do everything they can to </tspan><tspan x="500.516" y="240.863"> </tspan><tspan x="255" y="251.167">the source of their fear without fighting back.</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="271.325" y="240.863">Character</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-style="italic" letter-spacing="0em"><tspan x="328.025" y="240.863">frightened</tspan><tspan x="488.845" y="240.863">flee</tspan></text>
+<mask id="path-125-inside-39_80_312" fill="white">
+<path d="M142 257.45H510V286.8H142V257.45Z"/>
+</mask>
+<path d="M142 257.45H510V286.8H142V257.45Z" fill="#E1D1B5"/>
+<path d="M142 257.45H510V286.8H142V257.45Z" fill="white" fill-opacity="0.2"/>
+<path d="M142 257.45V257.8H510V257.45V257.1H142V257.45Z" fill="#BB9457" mask="url(#path-125-inside-39_80_312)"/>
+<mask id="path-127-inside-40_80_312" fill="white">
+<path d="M142 257.8H249V286.8H142V257.8Z"/>
+</mask>
+<path d="M249 257.8H248.65V286.8H249H249.35V257.8H249Z" fill="#BB9457" mask="url(#path-127-inside-40_80_312)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="148" y="275.213">Charmed</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" letter-spacing="0em"><tspan x="255" y="270.213">You can&#x2019;t harm the </tspan><tspan x="355.059" y="270.213">. They have </tspan><tspan x="437.419" y="270.213"> on </tspan><tspan x="471.613" y="270.213"> Checks </tspan><tspan x="255" y="280.517">against you.</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="323.299" y="270.213">charmer</tspan><tspan x="396.836" y="270.213">Advantage</tspan><tspan x="450.518" y="270.213">social</tspan></text>
+<mask id="path-131-inside-41_80_312" fill="white">
+<path d="M142 286.8H510V316.15H142V286.8Z"/>
+</mask>
+<path d="M142 286.8H510V316.15H142V286.8Z" fill="#E1D1B5"/>
+<path d="M142 286.8H510V316.15H142V286.8Z" fill="white" fill-opacity="0.43"/>
+<path d="M142 286.8V287.15H510V286.8V286.45H142V286.8Z" fill="#BB9457" mask="url(#path-131-inside-41_80_312)"/>
+<mask id="path-133-inside-42_80_312" fill="white">
+<path d="M142 287.15H249V316.15H142V287.15Z"/>
+</mask>
+<path d="M249 287.15H248.65V316.15H249H249.35V287.15H249Z" fill="#BB9457" mask="url(#path-133-inside-42_80_312)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="148" y="304.563">Blinded</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" letter-spacing="0em"><tspan x="255" y="299.563">You can&#x2019;t see and automatically fail </tspan><tspan x="406.432" y="299.563"> that rely on sight. </tspan><tspan x="496.509" y="299.563"> </tspan><tspan x="255" y="309.867">against you have </tspan><tspan x="354.259" y="309.867">.</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="378.904" y="299.563">Checks</tspan><tspan x="313.677" y="309.867">Advantage</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-style="italic" letter-spacing="0em"><tspan x="471.128" y="299.563">Attacks</tspan></text>
+<mask id="path-137-inside-43_80_312" fill="white">
+<path d="M142 316.15H510V342H142V316.15Z"/>
+</mask>
+<path d="M142 316.15H510V342H142V316.15Z" fill="#E1D1B5"/>
+<path d="M142 316.15H510V342H142V316.15Z" fill="white" fill-opacity="0.2"/>
+<path d="M142 316.15V316.5H510V316.15V315.8H142V316.15Z" fill="#BB9457" mask="url(#path-137-inside-43_80_312)"/>
+<mask id="path-139-inside-44_80_312" fill="white">
+<path d="M142 316.5H249V342H142V316.5Z"/>
+</mask>
+<path d="M249 316.5H248.65V342H249H249.35V316.5H249Z" fill="#BB9457" mask="url(#path-139-inside-44_80_312)"/>
+<text fill="#6F1D1B" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="148" y="332.163">Deafened</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" letter-spacing="0em"><tspan x="255" y="332.163">You can&#x2019;t hear and automatically fail </tspan><tspan x="411.445" y="332.163"> that rely on hearing.</tspan></text>
+<text fill="#432818" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="9.2" font-weight="bold" letter-spacing="0em"><tspan x="383.917" y="332.163">Checks</tspan></text>
+</g>
+<rect x="142.5" y="10.5" width="367" height="331" rx="4.5" stroke="#BB9457"/>
+</g>
+<defs>
+<clipPath id="clip0_80_312">
+<rect width="128" height="332" fill="white" transform="translate(10 10)"/>
+</clipPath>
+<clipPath id="clip1_80_312">
+<rect x="10" y="10" width="128" height="167" rx="5" fill="white"/>
+</clipPath>
+<clipPath id="clip2_80_312">
+<rect x="10" y="181" width="128" height="161" rx="5" fill="white"/>
+</clipPath>
+<clipPath id="clip3_80_312">
+<rect width="368" height="332" fill="white" transform="translate(142 10)"/>
+</clipPath>
+<clipPath id="clip4_80_312">
+<rect x="142" y="10" width="368" height="332" rx="5" fill="white"/>
+</clipPath>
+</defs>
+</svg>

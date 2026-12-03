@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -22,33 +22,44 @@ async function main() {
     console.log('npm run pdf -- [--all] [--lang code] [--theme name] [--config book.yaml]\n'
       + '               [--output path/book.pdf] [--keep-html | --html-only] [--browser chrome|msedge]\n'
       + 'Languages and themes come from the config. --all builds every combination; --lang and --theme can narrow it.\n'
-      + 'HTML is saved only with --keep-html or --html-only. Output paths support {title}, {lang}, and {theme}.');
+      + 'HTML is saved only with --keep-html or --html-only. Output paths support {title}, {version}, {lang}, and {theme}.');
     return;
   }
   const configFile = path.resolve(values.config);
   const configDirectory = path.dirname(configFile);
   const config = parseYaml(await readFile(configFile, 'utf8'));
   const root = path.resolve(configDirectory, config.root ?? '.');
+  const version = config.versionFile ? (await readFile(path.resolve(root, config.versionFile), 'utf8')).trim() : '';
   const languages = values.lang ? [values.lang] : values.all ? Object.keys(config.languages) : [config.defaultLanguage];
   const themes = values.theme ? [values.theme] : values.all ? Object.keys(config.themes) : [config.defaultTheme];
   const builds = languages.flatMap((language) => themes.map((themeName) => {
     const outputName = (values.output ?? `${config.output}.pdf`)
-      .replaceAll('{title}', config.title).replaceAll('{lang}', language).replaceAll('{theme}', themeName);
+      .replaceAll('{title}', config.title).replaceAll('{version}', () => version)
+      .replaceAll('{lang}', language).replaceAll('{theme}', themeName);
     return { language, themeName, output: path.resolve(configDirectory, outputName) };
   }));
   if (new Set(builds.map(({ output }) => output.toLowerCase())).size !== builds.length) {
     throw new Error('Output paths overlap. Include {lang} and {theme} in the output template.');
   }
-  for (const build of builds) await buildBook({ values, config, root, ...build });
+  const outputDirectory = fileURLToPath(new URL('./output', import.meta.url));
+  const firstManagedBuild = builds.find(({ output }) => {
+    const relative = path.relative(outputDirectory, output);
+    return relative !== '' && relative !== '..' && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
+  });
+  for (const build of builds) {
+    const cleanDirectory = build === firstManagedBuild ? outputDirectory : undefined;
+    await buildBook({ values, config, root, version, cleanDirectory, ...build });
+  }
 }
 
-async function buildBook({ values, config, root, language, themeName, output }) {
+async function buildBook({ values, config, root, version, cleanDirectory, language, themeName, output }) {
   const locale = config.languages[language];
   if (!locale) throw new Error(`Unknown language: ${language}. Available: ${Object.keys(config.languages).join(', ')}`);
   const theme = await loadTheme(root, config, themeName);
   console.log(`Building ${config.title}: ${language}, ${themeName}`);
-  const rendered = await renderBookHtml({ config, root, locale, language, theme, themeName });
+  const rendered = await renderBookHtml({ config, root, version, locale, language, theme, themeName });
   const htmlPath = output.replace(/\.pdf$/i, '') + '.html';
+  if (cleanDirectory) await rm(cleanDirectory, { recursive: true, force: true });
   await mkdir(path.dirname(output), { recursive: true });
   if (values['keep-html'] || values['html-only']) await writeFile(htmlPath, rendered.html, 'utf8');
   if (values['html-only']) { console.log(htmlPath); return; }
@@ -57,7 +68,7 @@ async function buildBook({ values, config, root, language, themeName, output }) 
   console.log(output);
 }
 
-async function renderBookHtml({ config, root, locale, language, theme, themeName }) {
+async function renderBookHtml({ config, root, version, locale, language, theme, themeName }) {
   const { document } = parseHTML('<!doctype html><html><head></head><body></body></html>');
   const book = new BookMarkdown(root, document, language);
   const notes = new Map();
@@ -83,7 +94,7 @@ async function renderBookHtml({ config, root, locale, language, theme, themeName
       html += await cardAdapter.renderCards({ root, config, book, entries, appendix, level, language });
     } else if (appendix.mode === 'documents') {
       const index = await note(file);
-      html += await book.render(index, stripNavigation(index), { shift: level });
+      html += await book.render(index, stripNavigation(index), { shift: level, toc: false });
       const byPath = new Map(entries.map((entry) => [entry.path, entry]));
       const linked = indexLinks(index).filter((link) => byPath.has(link.path));
       const known = new Set();
@@ -93,9 +104,10 @@ async function renderBookHtml({ config, root, locale, language, theme, themeName
         if (known.has(link.path)) continue;
         known.add(link.path);
         const source = byPath.get(link.path);
+        const title = link.title.replace(/^\d+\.\s+/, '');
         html += `<section class="supplement" id="${documentId(source.path)}">`;
-        html += book.heading(Math.min(6, level + 1), link.title, `${documentId(source.path)}-title`);
-        html += await book.render(source, prepareTokens(source), { shift: level + 1 });
+        html += book.heading(Math.min(6, level + 1), title, `${documentId(source.path)}-title`);
+        html += await book.render(source, prepareTokens(source), { shift: level + 1, toc: false });
         html += '</section>';
       }
     } else throw new Error(`Unsupported appendix mode: ${appendix.mode}`);
@@ -129,7 +141,9 @@ async function renderBookHtml({ config, root, locale, language, theme, themeName
     `--book-border-width:${config.ornaments?.borderWidth ?? '12mm'}`,
     `--book-frame-inset:${config.ornaments?.inset ?? '2mm'}`,
   ].filter(Boolean).join(';');
-  const cover = `<section class="cover">${coverImage ? `<img src="${await book.asset(coverImage)}" alt="${escape(config.title)}">` : `<h1>${escape(config.title)}</h1>`}<p>${escape(locale.subtitle ?? '')}</p></section>`;
+  const coverTitle = coverImage ? `<img src="${await book.asset(coverImage)}" alt="${escape(config.title)}">` : `<h1>${escape(config.title)}</h1>`;
+  const coverVersion = version ? `<span class="cover-version">${escape(version)}</span>` : '';
+  const cover = `<section class="cover">${coverTitle}<p>${escape(locale.subtitle ?? '')}${coverVersion}</p></section>`;
   const toc = `<nav class="toc" aria-label="${escape(locale.toc)}"><h1 id="book-toc">${escape(locale.toc)}</h1><ul>${book.headings
     .filter((heading) => heading.level <= config.tocDepth)
     .map((heading) => `<li style="--level:${heading.level}"><a href="#${escape(heading.id)}">${escape(heading.title)}</a></li>`).join('')}</ul></nav>`;

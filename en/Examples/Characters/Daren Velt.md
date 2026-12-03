@@ -48,16 +48,18 @@ The values are recorded in the card's properties and calculated as follows:
 
 ## Abilities
 
-- [Cover Ally](../Abilities/Cover%20Ally.md) — *B*
+- [Cover Ally](../Abilities/Cover%20Ally.md) — *B*, fixed ability
 	- **Reaction**
-	- **`1`** **Exhaustion**
-	- Takes a visible *attack* aimed at an ally within 1 meter; decides before the hit roll
-- [Disarm](../Abilities/Disarm.md) — *C*
+	- Base cost is **`1`** **Exhaustion**.
+	- Before the hit roll, Daren can choose to take a visible *attack* aimed at an ally within 1 meter. The roll then targets Daren's **DR**.
+- [Disarm](../Abilities/Disarm.md) — *C*, fixed ability
 	- **Action**
-	- **`1`** **Exhaustion**
-	- On a hit, knocks a held **item** out of the target's hand instead of dealing *damage*
+	- Base cost is **`1`** **Exhaustion**.
+	- On a hit with a melee weapon, Daren knocks a held **item** out of the target's hand instead of dealing *damage*. The item lands within 1 meter of the target.
 
-A normal sword *attack* does not require **Exhaustion**. Weapon proficiency is described by a **trait**, while special techniques are **abilities**.
+Daren can spend 3 **Exhaustion** on **Disarm**. One point pays the base cost, and the other two give him `+2` to the hit roll. With **Inspiration**, he normally gains `+3` to the hit roll and spends only 1 **Exhaustion** on the base cost.
+
+For a normal sword *attack*, Daren uses his "Bladed Weapon Proficiency" **trait** and spends no **Exhaustion**.
 
 ## Equipment
 

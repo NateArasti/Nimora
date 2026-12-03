@@ -35,6 +35,7 @@
     - [Difficulty](#difficulty)
   - [Combat](#combat)
     - [Initiative](#initiative)
+      - [Surprise Round](#surprise-round)
     - [Turns](#turns)
       - [Hesitation](#hesitation)
     - [Zones](#zones)
@@ -244,6 +245,8 @@ where
 
 This calculation describes *passive defense*. The **Game Master** is also strongly encouraged to use *active defense*, calculating Defense Rating with the situation in mind. For example, if an enemy attacking with a rapier aims at an eye, increase **DR**: the *attack* demands greater accuracy, and the opponent instinctively protects their eyes more actively. Exposed areas present the opposite situation. They are easier to hit, but the *damage* of such an *attack* might be reduced.
 
+**Items**, **traits**, and **abilities** can raise or lower **DR**. For example, unfamiliar armor can prevent a **Character** from using their *Agility modifier* to calculate **DR**. In that case, use their *Body modifier*.
+
 #### Movement Speed
 
 This indicates how far a **Character** can move during one **Turn**.
@@ -274,12 +277,14 @@ For example, with the **attributes** *Body* (+2), *Mind* (0), and *Will* (−2),
 
 Because **Exhaustion** is a "currency" for **abilities** and **actions**, its use needs limits:
 
-Spending more than half a *threshold step* at once, meaning more than 4 points with a *step* of 7, counts as an **action** beyond the **Character's** capabilities:
+The limit on how much **Exhaustion** a **Character** can spend at once is half the *step*, rounded up. For example, with a *step* of 7, the limit is 4 points. Exceeding the limit counts as an **action** beyond the **Character's** capabilities:
 
 - You can simply forbid exceeding this limit.
 - You can allow it at a high cost: the **Character** suffers serious *injuries* and/or takes *damage* equal to one *Hit Die* roll for every additional point spent beyond the limit.
 
 The **Players** and **Game Master** should agree on which approach to use.
+
+Spending **Exhaustion** can strengthen a **Character's** actions, but it also brings them closer to the *thresholds* that impose penalties. Opponents can spend **Exhaustion** to strengthen their **actions** too. **Players** must decide when the effect is worth the risk.
 
 ### Death
 
@@ -304,12 +309,14 @@ For example, a **Character** trained for military service since childhood who ha
 
 ### Abilities
 
-**Abilities** are special **actions** with conditions and costs. Their **rank** represents proficiency, while their cost depends on the strength of the effect and how well the ability has been mastered.
+**Abilities** give a **Character** special options with conditions and costs. Their **rank** represents proficiency, while their cost depends on the strength of the effect and how well the ability has been mastered.
 For example, a **Character** proficient with a halberd can fight with it normally. If they devise an unusual technique, using it costs some **exhaustion**, and its **ability rank** depends on how well they have mastered the technique. Simple, frequently used techniques may cost very little or nothing at all.
+
+A *fixed* **ability** describes a practiced technique. An *improvised* **ability** describes what the **Character** can do in general. The **Character** can devise techniques on the spot, and the **Game Master** assigns improvisation penalties based on the situation. The **Character** can practice a specific technique and record it as a separate *fixed* **ability**. Once learned, the technique carries no improvisation penalty.
 
 #### Fixed Abilities
 
-Some **abilities** have clearly defined procedures, conditions, and consequences, including all necessary values.
+A *fixed* **ability** has predetermined conditions, a base cost, and an effect.
 
 Example **ability**:
 *Tendon Cut* — *B* (+2)
@@ -324,13 +331,13 @@ Example **ability**:
 *Ice Magic* — *B* (+2)
 The **Character** can create and control ice.
 
-This **ability** has no specific parameters, *damage* values, or similar numbers. It describes general capabilities available to the **Character**. They can use it to create *improvised abilities*, for which the **Game Master** assigns a *difficulty modifier*, much as they would for striking a vulnerable spot:
+For each improvised technique, the **Game Master** sets its conditions, base cost, and *difficulty modifier* based on the situation. This modifier makes the **Character's** own **check** harder or makes the **check** easier for the target resisting the technique.
 
-The **Character** wants to create a huge icicle and launch it at an enemy, spending 3 **Exhaustion**. The **Game Master** sets the *difficulty* to the enemy's **DR** plus a *difficulty modifier* for the improvised spell. The **Character** then attempts the **check**, and the *attack* succeeds only on a success.
+The **Character** declares that they are spending 3 **Exhaustion** to create a huge icicle and launch it at an enemy. The **Game Master** adds the improvisation *difficulty modifier* to the enemy's **DR**. The sum is the *difficulty* of the hit **check**.
 
-Alternatively, the **Character** tries to freeze an enemy, investing effort worth 3 **Exhaustion**. The enemy must make a *Body* **check**, but because the **action** is improvised, the **Game Master** lowers the *Body check's* difficulty by the same *difficulty modifier*, making it easier for the enemy.
+If the **Character** tries to freeze an enemy, the enemy makes a *Body* **check**. The **Game Master** subtracts the improvisation *difficulty modifier* from that **check's** *difficulty*.
 
-The **Game Master** must openly tell the **Player** if they commit more **Exhaustion** than the **action** needs and the excess will be spent on enhancement. However, this should be announced only after the declaration, without allowing the decision to be changed.
+If the declared **Exhaustion** exceeds the technique's base cost, the entire excess goes toward [enhancement](#enhancement-through-exhaustion). The **Game Master** tells the **Player** after the declaration, once the amount is final.
 
 ### Effects
 
@@ -374,15 +381,14 @@ A **resource** the **Game Master** awards to a **Player** at their discretion, u
 
 **Inspiration** can be spent to:
 
-- reroll any die
-- use an enhanced version of a **Character's Ability**
-
-You can give **Inspiration** to another **Character** for them to use, but only at the moment it is spent, not in advance.
+- Reroll *any* die.
+- Use an enhanced version of a **Character's Ability**.\
+  **Inspiration** provides the effect of [enhancement through Exhaustion](#enhancement-through-exhaustion) as if the **Character** had spent 3 additional points of **Exhaustion**. The **Character** pays the ability's base cost, and **Inspiration** covers the enhancement. The **Game Master** can adjust the amount of enhancement to suit the situation.
 
 ## Conflict
 
-A situation whose outcome depends on **Checks** made by several participants. The successful **Check** is the one with the highest result. Tied opposed **checks** are rerolled until a winner emerges.
-For a one-sided **check**, use the **Conflict's** passive *difficulty*, set by the **Game Master** or calculated from a **Character's/Object's** stats.
+A **Conflict** is a situation in which a **Character's** actions have an uncertain outcome resolved by a **check**. If several participants make **checks**, the highest result wins. Participants tied for the highest result reroll until there is a winner.
+For a one-sided **check**, use a passive *difficulty*. The **Game Master** sets it based on the situation or calculates it from the relevant **Character's** or **object's** stats.
 
 ### Check
 
@@ -405,8 +411,8 @@ Sometimes **Players** can or must make **checks** together outside **combat**. T
   - Or both make separate **checks** and use the higher result.
   - You can allow others to join, but at a greater cost in game time.
 - If the **Game Master** calls for a group **check**, such as *stealth*, everyone rolls:
-  - Use the average result, representing the group helping one another.
-  - Or use individual results, with no effect on one another.
+  - If participants help one another, the group can use the average of all results.
+  - If participants act independently, each uses their own result.
 
 ### Critical Success and Failure
 
@@ -419,7 +425,7 @@ Even a **critical success** may sometimes require considering the result with *m
 ### Advantage and Disadvantage
 
 **Advantage** represents a **Character's** favorable position in a situation. Make the **check** twice and use the better result. With **Disadvantage**, use the worse of two results instead.
-The **Game Master** can allow multiple sources of **advantage** and **disadvantage**, but it is recommended to determine the final state rather than stack dice. Triple **advantage** or **disadvantage**, and stronger versions, are not allowed. These **checks** should use no more than two dice under any circumstances, except for special **traits** or **abilities**. For example, 2 sources of **advantage** and 1 source of **disadvantage** leave the **Character** rolling with **advantage**.
+When multiple sources of **advantage** and **disadvantage** affect a **check**, the **Game Master** should cancel them out in pairs. With equal numbers of sources, the **Character** makes a normal roll. If sources of one kind remain, the **Character** rolls two dice and uses the result dictated by **advantage** or **disadvantage**. For example, 2 sources of **advantage** and 1 source of **disadvantage** give **advantage**. Special **traits** or **abilities** can change the number of dice.
 
 ### Difficulty
 
@@ -437,6 +443,10 @@ Before **Combat** begins, and when joining it, every participant makes an *initi
 
 > **Critical success and failure** do not change the *initiative* calculation, but respectively grant an additional **action** or remove the **Character's action** on their first **turn**.
 
+#### Surprise Round
+
+At the start of combat, the **Game Master** determines which **Characters** the attack caught *by surprise*. If anyone is surprised, the first **round** is the *surprise round*. Everyone rolls *initiative*. Surprised **Characters** skip their first **turn** and cannot use **reactions** until that **turn** comes up in *initiative* order. Everyone else acts in *initiative* order. Skipping a **turn** also forfeits any additional **action** granted by a critical success on *initiative*.
+
 ### Turns
 
 Combat is divided into **Turns**, each belonging to an individual **Character**.
@@ -453,11 +463,12 @@ The **combat** area is divided into zones within which a **Character** can move 
 Usually, the map is divided into squares of 1 meter each, allowing **characters** to move 5 squares per **turn**.
 Other layouts, such as hexagons, can use the same movement principles with differently arranged zones.
 
-A **Character** cannot end their *movement* in a zone already occupied by another **Character**.
+A **Character** normally cannot end their *movement* in an occupied zone. An exception is possible, for example, when one **Character** stays in the air above another or climbs onto them.
 
 ### Actions
 
 By default, a **Character** can take only 1 **action** and 1 **bonus action** per **turn**, plus 1 **reaction** per **round**. They also have a *movement* allowance equal to their *speed*. **Traits** or **Abilities** can change these limits.
+
 **Actions** must fit within the **turn's** time frame and be feasible. Examples include:
 
 1. **Attack**\
@@ -466,14 +477,14 @@ By default, a **Character** can take only 1 **action** and 1 **bonus action** pe
    Try to remove an **Effect** or resist its influence.
 3. **Help**\
    You can help another **Character**:
-   1. Stabilize while *dying*.
-   2. *Resist* something.
+   1. Stabilize if they are *dying*.
+   2. *Resist* an effect.
 4. **Disengage**\
-   Spend an **action** to *move* safely without provoking *opportunity attacks*.
+   Your *movement* provokes no *opportunity attacks* until the end of your **turn**.
 5. **Dash**\
-   Spend an **action** to double your *movement* allowance to twice your *movement speed*.
+   Increase your *movement* allowance for this **turn** by your *speed*.
 6. **Dodge**\
-   If you have not spent your *movement*, you can spend your **action** and the remaining movement so that, until your next **turn**, all *attacks* against you have **disadvantage** if you can see the attacker. You also make *Agility checks* with **advantage**.
+   You can Dodge if you have spent none of your *movement* this **turn**. Dodge spends your **action** and your entire *movement* allowance. Until the start of your next **turn**, *attacks* against you have **disadvantage** if you can see the attacker, and your *Agility checks* have **advantage**.
 7. **Grapple**\
    Try to grab and hold another **Character**. Both of you make opposed *Body checks*.
 8. **Influence**\
@@ -483,7 +494,7 @@ By default, a **Character** can take only 1 **action** and 1 **bonus action** pe
 10. **Prepare**\
     Prepare a larger or longer **action** for the next **turn**. Depending on the circumstances, this can grant **Advantage** on that **action**, as with aiming.
 11. **Team Action**\
-    Combine your **Turn** with another **Character's Turn**. Enemy **turns** must not separate the participants' **turns**. Every participant spends the relevant resources for the **action**.
+    Combine your **turn** with another **Character's turn** if there are no enemy **turns** between yours. Each participant spends the resources required for their part of the **action**.
 
 #### Bonus Action
 
@@ -511,7 +522,7 @@ A **Character** with enemies on opposite sides is *flanked*. All targeted *attac
 
 ## Calculations
 
-We have described the basic mechanics; now we can explain how they connect and are used in play.
+These rules explain how to apply *modifiers* to **checks** and *damage*.
 
 - Add the *modifiers* from every source relevant to the **action**. Add this total to **check** results and *damage*.
   - Use only <i><b>one</b> highest value</i> from each type of source.\
@@ -570,15 +581,15 @@ If the defender rolls a **critical success** on a *difficulty check* against an 
 
 ### Enhancement Through Exhaustion
 
-Some **abilities** and **actions** can be enhanced beyond their normal form by spending additional **Exhaustion**.
+Some **abilities** and **actions** can be enhanced by spending **Exhaustion** above their base cost.
 
-Enhancements work as follows:
+Each additional point of **Exhaustion** grants the following bonuses where applicable.
 
-- Add +1 to the *hit roll* for every additional point of **Exhaustion**.
-- Add +1 to the **check difficulty** for every additional point of **Exhaustion**.
-- Add the relevant **attribute modifier**, with a minimum of 0, to final *damage* for every additional point of **Exhaustion**.
+- `+1` to the *hit roll*.
+- `+1` to the *difficulty* of the target's **check**.
+- A bonus to final *damage* equal to the relevant **attribute modifier** (minimum `0`).
 
-The usual **Exhaustion** limits still apply to these enhancements.
+> The **Exhaustion** limit applies to the base cost and the points spent on enhancement combined.
 
 ## Rest
 
